@@ -1,0 +1,1446 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김승용 · 모바일 앱 개발자 포트폴리오</title>
+<meta name="description" content="Flutter·Android 모바일 앱 개발자 김승용(JIN SHENGLONG)의 포트폴리오.">
+<!-- 이력서에 넣어 보내는 링크용 — 검색 엔진 색인은 끔 -->
+<meta name="robots" content="noindex">
+<meta property="og:title" content="김승용 · 모바일 앱 개발자 포트폴리오">
+<meta property="og:description" content="Flutter 2년 · Android 5년. 실시간 채팅·위치 기반 기능, 네이티브 연동, 스토어 출시·운영.">
+<meta property="og:url" content="https://jinshenglongsw.github.io/">
+<meta property="og:image" content="https://jinshenglongsw.github.io/img/og.png">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+  :root {
+    --bg: #f2f4f6; --card: #ffffff; --text: #191f28; --sub: #4e5968; --muted: #8b95a1;
+    --brand: #3182f6; --brand-soft: #e8f3ff; --line: #e5e8eb; --node: #f9fafb;
+    --red: #f04452; --red-soft: #fdeff0; --green: #03b26c; --green-soft: #e5f8ef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101113; --card: #1b1d21; --text: #f2f4f6; --sub: #b0b8c1; --muted: #8b95a1;
+      --brand: #4593fc; --brand-soft: #1d2b40; --line: #2c2f35; --node: #23262b;
+      --red: #f66570; --red-soft: #3a2024; --green: #2ec98a; --green-soft: #183327;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    line-height: 1.65; -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  main { max-width: 920px; margin: 0 auto; padding: 56px 16px 48px; }
+  a { color: var(--brand); }
+
+  /* 머리 */
+  h1 { font-size: 34px; margin: 0; letter-spacing: -0.02em; }
+  h1 small { font-size: 16px; color: var(--muted); font-weight: 500; margin-left: 8px; letter-spacing: 0; }
+  .role { margin: 6px 0 0; font-size: 19px; font-weight: 700; color: var(--brand); }
+  .intro { margin: 16px 0 0; color: var(--sub); font-size: 17px; }
+  .strengths { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 24px; }
+  .strength { background: var(--card); border-radius: 16px; padding: 18px 20px; }
+  .strength b { display: block; font-size: 16px; margin-bottom: 4px; }
+  .strength span { color: var(--sub); font-size: 15px; }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  nav.toc a { font-size: 14px; font-weight: 600; text-decoration: none; padding: 8px 14px; border-radius: 999px; background: var(--card); color: var(--text); border: 1px solid var(--line); }
+
+  h2.section { font-size: 24px; margin: 64px 0 16px; letter-spacing: -0.01em; }
+  h2.section .num { color: var(--brand); margin-right: 6px; }
+
+  /* 프로젝트 */
+  .project { background: var(--card); border-radius: 20px; padding: 28px; margin-bottom: 20px; }
+  .p-head { display: flex; gap: 16px; align-items: center; }
+  .p-head img { width: 64px; height: 64px; border-radius: 16px; flex: none; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .p-head h3 { font-size: 22px; margin: 0; }
+  .p-head p { margin: 2px 0 0; color: var(--sub); font-size: 15px; }
+  .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px 16px; margin: 20px 0 0; padding: 16px; background: var(--node); border-radius: 14px; }
+  .meta div { font-size: 14px; }
+  .meta dt { color: var(--muted); font-weight: 600; font-size: 13px; }
+  .meta dd { margin: 2px 0 0; }
+  .p-about { margin: 16px 0 0; color: var(--sub); }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .badges li { font-size: 13px; padding: 4px 10px; border-radius: 8px; background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+  .shots { display: flex; gap: 10px; overflow-x: auto; margin: 20px -28px 0; padding: 4px 28px 8px; scroll-snap-type: x mandatory; }
+  .shots img { height: 340px; width: auto; border-radius: 14px; flex: none; scroll-snap-align: start; box-shadow: 0 1px 6px rgba(0,0,0,.08); }
+  h4 { font-size: 16px; margin: 28px 0 10px; }
+  h4 .hint { font-weight: 500; color: var(--muted); font-size: 13px; margin-left: 6px; }
+  ul.work { margin: 0; padding-left: 20px; }
+  ul.work li { margin: 6px 0; }
+
+  /* 트러블슈팅 */
+  .ts { border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin: 12px 0 0; }
+  .ts h5 { font-size: 16px; margin: 0 0 10px; }
+  .ts dl { margin: 0; display: grid; grid-template-columns: 64px 1fr; gap: 6px 12px; }
+  .ts dt { font-size: 13px; font-weight: 700; padding: 2px 0; text-align: center; border-radius: 6px; height: fit-content; }
+  .ts dd { margin: 0; font-size: 15px; color: var(--sub); }
+  .ts dt.p { background: var(--red-soft); color: var(--red); }
+  .ts dt.c { background: var(--node); color: var(--text); border: 1px solid var(--line); }
+  .ts dt.s { background: var(--brand-soft); color: var(--brand); }
+  .ts dt.r { background: var(--green-soft); color: var(--green); }
+
+  /* 흐름도 */
+  .flow-box { margin: 16px 0 0; padding: 16px; background: var(--node); border-radius: 14px; }
+  .flow-box .cap { font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .node { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 14px; line-height: 1.4; }
+  .node small { display: block; color: var(--muted); font-size: 12px; }
+  .node.hl { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
+  .arrow { color: var(--muted); font-weight: 700; }
+  .flow-note { margin: 10px 0 0; font-size: 13px; color: var(--sub); }
+
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; }
+  .links a { font-size: 14px; font-weight: 600; text-decoration: none; padding: 9px 14px; border-radius: 12px; border: 1px solid var(--line); color: var(--text); }
+  .links a.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+  /* 이전 프로젝트 */
+  .past { background: var(--card); border-radius: 20px; padding: 8px 28px; }
+  .past > section { padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .past > section:last-child { border-bottom: 0; }
+  .past h3 { font-size: 18px; margin: 0; }
+  .past .sub { margin: 2px 0 8px; color: var(--muted); font-size: 14px; }
+
+  /* 일하는 방식·기술·경력 */
+  .ways { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .way { background: var(--card); border-radius: 16px; padding: 20px; }
+  .way b { display: block; margin-bottom: 6px; }
+  .way p { margin: 0; color: var(--sub); font-size: 15px; }
+  table.skills { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 16px; overflow: hidden; }
+  table.skills th, table.skills td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 15px; }
+  table.skills th { width: 110px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+  table.skills tr:last-child th, table.skills tr:last-child td { border-bottom: 0; }
+  .timeline { background: var(--card); border-radius: 16px; padding: 8px 20px; }
+  .timeline div { display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .timeline div:last-child { border-bottom: 0; }
+  .timeline .when { color: var(--muted); }
+  .timeline .what b { display: block; }
+  .timeline .what span { color: var(--sub); }
+  footer { margin-top: 56px; color: var(--muted); font-size: 13px; }
+
+  /* ── 채팅형 소개 ── */
+  .chat { background: var(--card); border-radius: 20px; margin-top: 20px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,.05); }
+  .chat-head { display: flex; gap: 12px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 700; flex: none; }
+  .chat-head b { display: block; font-size: 15px; }
+  .chat-head small { color: var(--muted); font-size: 13px; }
+  .chat-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; min-height: 150px; }
+  .msg { max-width: 82%; padding: 10px 14px; border-radius: 18px; font-size: 15.5px; line-height: 1.6; white-space: pre-wrap; }
+  .msg.me { align-self: flex-end; background: var(--brand); color: #fff; border-bottom-right-radius: 6px; }
+  .msg.bot { align-self: flex-start; background: var(--node); border: 1px solid var(--line); border-bottom-left-radius: 6px; }
+  .chat-body .msg { animation: msgIn .35s ease both; }
+  .chat-body .msg:nth-child(2) { animation-delay: .1s; } .chat-body .msg:nth-child(3) { animation-delay: .2s; } .chat-body .msg:nth-child(4) { animation-delay: .3s; } .chat-body .msg:nth-child(5) { animation-delay: .4s; } .chat-body .msg:nth-child(6) { animation-delay: .5s; } .chat-body .msg:nth-child(7) { animation-delay: .6s; } .chat-body .msg:nth-child(8) { animation-delay: .7s; }
+  @keyframes msgIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .msg.bot.typing::after { content: "▍"; color: var(--brand); animation: blink 1s steps(1) infinite; margin-left: 1px; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 18px 4px; }
+  .chips button { font: inherit; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--brand); background: var(--card); color: var(--brand); cursor: pointer; }
+  .chips button[disabled] { opacity: .45; cursor: default; }
+  .chips button.all { border-color: var(--line); color: var(--sub); }
+  .chat-note { margin: 0; padding: 8px 18px 14px; font-size: 12.5px; color: var(--muted); }
+
+  /* ── 데모 공통 ── */
+  .demo { margin: 16px 0 0; padding: 18px; background: var(--node); border-radius: 16px; }
+  .demo-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .demo-head b { font-size: 15px; }
+  .demo-head b::before { content: "▶ "; color: var(--brand); font-size: 12px; }
+  .replay { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
+  .seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .seg button { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--sub); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--brand); color: #fff; }
+  .demo-note { margin: 12px 0 0; font-size: 13px; color: var(--sub); }
+
+  /* 50ms 비교 */
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cmp-col { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .cmp-col.good { border-color: var(--brand); }
+  .cmp-title { font-size: 13px; font-weight: 700; color: var(--sub); }
+  .cmp-col.good .cmp-title { color: var(--brand); }
+  .bubble { min-height: 132px; font-size: 14px; line-height: 1.6; padding: 10px 12px; border-radius: 14px; border-bottom-left-radius: 4px; background: var(--node); }
+  .counter { font-size: 13px; color: var(--muted); }
+  .counter b { font-size: 20px; color: var(--text); font-variant-numeric: tabular-nums; margin-left: 4px; }
+  .cmp-col.good .counter b { color: var(--brand); }
+
+  /* 푸시 묶음 */
+  .lock { margin: 0 auto; max-width: 340px; border-radius: 28px; padding: 18px 14px 20px; background: linear-gradient(160deg, #2b3a55, #1a2233); color: #fff; min-height: 250px; }
+  .lock-time { text-align: center; font-size: 40px; font-weight: 300; letter-spacing: .02em; margin: 4px 0 14px; }
+  .noti { background: rgba(255,255,255,.92); color: #191f28; border-radius: 16px; padding: 10px 12px; font-size: 13.5px; animation: pop .35s ease; }
+  .noti + .noti { margin-top: 8px; }
+  .noti-top { display: flex; gap: 8px; align-items: center; font-size: 12px; color: #4e5968; margin-bottom: 4px; }
+  .noti-top i { width: 18px; height: 18px; border-radius: 5px; background: #3182f6; color: #fff; font-style: normal; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+  .noti-top span:last-child { margin-left: auto; }
+  .noti b { font-size: 13.5px; }
+  .noti .line { margin-top: 2px; animation: pop .35s ease; }
+  .noti .lost { color: #b0b8c1; text-decoration: line-through; }
+  @keyframes pop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+  /* 바로이집 장면 — 소파에서 AI 상담 */
+  .bz { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr); gap: 14px; align-items: center; }
+  .bz-room { background: #fff3e6; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .bz-room svg { display: block; width: 100%; height: auto; }
+  .bz-room .bz-mark { opacity: 0; transition: opacity .25s; }
+  .bz-room .bz-mark.show { opacity: 1; }
+  .bz-room .bz-mark text { font-size: 17px; font-weight: 800; fill: #3182f6; font-family: inherit; }
+  .bz-pcol { justify-self: center; width: 100%; max-width: 250px; }
+  .bz-phone { height: 370px; background: #f2f4f6; border: 3px solid #1f1f1f; border-radius: 30px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 8px 22px rgba(0,0,0,.12); color: #191f28; }
+  .bz-top { display: flex; align-items: center; gap: 8px; padding: 16px 14px 10px; background: #fff; border-bottom: 1px solid #e5e8eb; font-size: 14px; }
+  .bz-top img { width: 24px; height: 24px; border-radius: 7px; }
+  .bz-chat { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 12px; font-size: 13px; line-height: 1.55; }
+  .bz-me { align-self: flex-end; max-width: 86%; background: #3182f6; color: #fff; padding: 8px 11px; border-radius: 14px; border-bottom-right-radius: 4px; }
+  .bz-bot { align-self: flex-start; max-width: 92%; background: #fff; border: 1px solid #e5e8eb; padding: 8px 11px; border-radius: 14px; border-bottom-left-radius: 4px; }
+  .bz-me, .bz-bot { opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; }
+  .bz-me.show, .bz-bot.show { opacity: 1; transform: none; }
+  .bz-dots i { display: inline-block; width: 6px; height: 6px; margin-right: 3px; border-radius: 50%; background: #8b95a1; animation: dot 1s infinite; }
+  .bz-dots i:nth-child(2) { animation-delay: .15s; } .bz-dots i:nth-child(3) { animation-delay: .3s; }
+  .bz-live.typing::after { content: '▍'; color: #3182f6; animation: blink .8s steps(1) infinite; }
+  .bz-cap { text-align: center; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  @media (max-width: 640px) { .bz { grid-template-columns: 1fr; } .bz-phone { height: 330px; } }
+  /* 지오펜스 — 출근길 장면(굵은 외곽선 일러스트) */
+  .geo { position: relative; background: #d9edff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; max-width: 620px; margin: 0 auto; }
+  .geo svg { display: block; width: 100%; height: auto; }
+  .geo .fence { fill: rgba(49,130,246,.12); stroke: #3182f6; stroke-width: 2.5; stroke-dasharray: 7 6; transition: fill .3s; }
+  .geo .fence.on { fill: rgba(49,130,246,.3); }
+  .geo .fence-label { font-size: 12px; font-weight: 800; fill: #1b64da; font-family: inherit; }
+  .geo .enter { opacity: 0; transition: opacity .25s; }
+  .geo .enter.show { opacity: 1; }
+  .geo .enter text { font-size: 11px; font-weight: 800; fill: #fff; font-family: inherit; }
+  .geo .sign { font-size: 12px; font-weight: 800; fill: #fff; font-family: inherit; }
+  .geo .dist { position: absolute; left: 10px; top: 10px; font-size: 12.5px; font-weight: 700; color: #191f28; background: #fff; padding: 4px 9px; border-radius: 9px; border: 2px solid #1f1f1f; }
+  .geo .noti-m { position: absolute; right: 10px; top: 10px; display: flex; gap: 8px; align-items: center; background: #fff; color: #191f28; border: 2px solid #1f1f1f; border-radius: 14px; padding: 7px 12px 7px 7px; box-shadow: 0 6px 16px rgba(0,0,0,.18); opacity: 0; transform: translateY(-8px) scale(.96); transition: .3s; max-width: 64%; }
+  .geo .noti-m.show { opacity: 1; transform: none; }
+  .geo .noti-m img { width: 30px; height: 30px; border-radius: 8px; flex: none; }
+  .geo .noti-m b { display: block; font-size: 11.5px; color: #4e5968; }
+  .geo .noti-m span { display: block; font-size: 12.5px; font-weight: 700; line-height: 1.35; }
+  .buzz.on { animation: buzz .12s linear infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes buzz { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-1.4px) rotate(-6deg); } 75% { transform: translateX(1.4px) rotate(6deg); } }
+  .geo-chain { margin-top: 12px; justify-content: center; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; }
+  .geo-chain span { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; }
+  .geo-chain em { font-style: normal; color: var(--muted); }
+
+  /* Core 퍼짐 */
+  .core-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .core-box { background: var(--brand); color: #fff; font-weight: 700; border-radius: 14px; padding: 10px 18px; text-align: center; }
+  .core-box small { display: block; font-weight: 500; opacity: .85; font-size: 12px; }
+  .core-plus { font-size: 13px; color: var(--sub); text-align: center; }
+  .apps { display: grid; grid-template-columns: repeat(9, 1fr); gap: 8px; width: 100%; max-width: 520px; }
+  .apps .tile { aspect-ratio: 1; perspective: 500px; }
+  .apps .in { position: relative; width: 100%; height: 100%; transition: transform .6s cubic-bezier(.3,.7,.3,1.2); transform-style: preserve-3d; }
+  .apps .tile.on .in { transform: rotateY(180deg); }
+  .apps .fc, .apps .bk { position: absolute; inset: 0; border-radius: 24%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .apps .fc { background: var(--brand); opacity: .85; }
+  .apps .bk { transform: rotateY(180deg); overflow: hidden; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+  .apps .bk img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .apps .tile.mine .bk { box-shadow: 0 0 0 3px #ff9f1a, 0 2px 8px rgba(255,159,26,.5); }
+  .apps .more .bk { display: grid; place-items: center; background: var(--brand); color: #fff; font-weight: 800; font-size: 12px; text-align: center; line-height: 1.2; }
+  .core-legend { font-size: 12.5px; color: var(--sub); text-align: center; }
+  .core-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; box-shadow: 0 0 0 2px #ff9f1a; margin-right: 6px; vertical-align: -1px; }
+  .core-count { font-size: 14px; color: var(--sub); }
+  .core-count b { font-size: 22px; color: var(--brand); font-variant-numeric: tabular-nums; margin-right: 2px; }
+
+  /* 수면·걸음 */
+  .sl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sl-panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+  .sl-title { font-size: 13px; font-weight: 700; color: var(--sub); margin-bottom: 8px; }
+  .walkscene { position: relative; height: 230px; border-radius: 10px; overflow: hidden; background: linear-gradient(#d6ebff, #f2f8ff 75%); }
+  .walkscene .layer { position: absolute; left: 0; right: 0; background-repeat: repeat-x; background-position-x: 0; }
+  .walkscene .far { bottom: 50px; height: 90px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='90'%3E%3Cg fill='%23c5d5ea'%3E%3Crect x='0' y='40' width='34' height='50'/%3E%3Crect x='40' y='20' width='28' height='70'/%3E%3Crect x='74' y='50' width='40' height='40'/%3E%3Crect x='120' y='10' width='30' height='80'/%3E%3Crect x='156' y='35' width='36' height='55'/%3E%3Crect x='198' y='55' width='38' height='35'/%3E%3C/g%3E%3Cg fill='%23eaf1fb'%3E%3Crect x='46' y='28' width='5' height='6'/%3E%3Crect x='57' y='28' width='5' height='6'/%3E%3Crect x='46' y='42' width='5' height='6'/%3E%3Crect x='57' y='42' width='5' height='6'/%3E%3Crect x='126' y='18' width='5' height='6'/%3E%3Crect x='139' y='18' width='5' height='6'/%3E%3Crect x='126' y='32' width='5' height='6'/%3E%3Crect x='139' y='32' width='5' height='6'/%3E%3Crect x='164' y='44' width='5' height='6'/%3E%3Crect x='178' y='44' width='5' height='6'/%3E%3C/g%3E%3C/svg%3E"); }
+  .walkscene .mid { bottom: 44px; height: 72px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='72'%3E%3Cg stroke='%231f1f1f' stroke-width='2.2' stroke-linejoin='round'%3E%3Crect x='28' y='44' width='6' height='30' fill='%23a0714f'/%3E%3Ccircle cx='31' cy='33' r='15' fill='%237cc47a'/%3E%3Crect x='118' y='16' width='4' height='58' fill='%239aa4b0'/%3E%3Crect x='111' y='11' width='18' height='6' rx='3' fill='%239aa4b0'/%3E%3Crect x='155' y='48' width='6' height='26' fill='%23a0714f'/%3E%3Ccircle cx='158' cy='40' r='12' fill='%2388cc8a'/%3E%3C/g%3E%3C/svg%3E"); }
+  .walkscene .road { bottom: 0; height: 46px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='46'%3E%3Crect width='60' height='10' fill='%23d1d6db'/%3E%3Crect x='0' y='0' width='2' height='10' fill='%23b8bfc7'/%3E%3Crect y='10' width='60' height='36' fill='%23aab3bd'/%3E%3Crect width='60' height='2.4' fill='%231f1f1f'/%3E%3Crect x='8' y='27' width='26' height='4' rx='2' fill='%23ffffff'/%3E%3C/svg%3E"); }
+  .walkscene .runner { position: absolute; left: 9%; bottom: 36px; height: 150px; width: auto; overflow: visible; }
+  .runner .limb { stroke-linecap: round; fill: none; }
+  .runner .drop { fill: #5bbcff; }
+  .runner .puff { font-size: 12px; font-weight: 800; fill: #6b7684; }
+  .runner .note { font-size: 16px; fill: #3182f6; }
+  .runner .drop { stroke: #1f1f1f; stroke-width: 1.4; }
+  .pedo { position: absolute; right: 10px; top: 10px; width: 138px; background: rgba(255,255,255,.96); border-radius: 14px; padding: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.12); color: #191f28; font-size: 12px; }
+  .pedo-h { font-weight: 700; font-size: 11.5px; color: #4e5968; margin: 0 4px 4px; }
+  .pedo .row { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 6px; border-radius: 8px; transition: background .25s; }
+  .pedo .row b { font-size: 15px; font-variant-numeric: tabular-nums; }
+  .pedo .row.on { background: #e8f3ff; color: #3182f6; font-weight: 700; }
+  .walk-state { margin-top: 8px; font-size: 13.5px; }
+  .walk-state b { color: var(--brand); }
+
+  .bedroom { position: relative; border-radius: 10px; overflow: hidden; }
+  .bedroom svg { display: block; width: 100%; height: auto; }
+  .bedroom .clk { font-size: 17px; font-weight: 700; fill: #9fe870; font-variant-numeric: tabular-nums; font-family: inherit; }
+  .bedroom [data-dark] { transition: opacity .9s ease; }
+  .bedroom [data-lampglow], .bedroom [data-faceglow] { transition: opacity .6s ease; }
+  .bedroom [data-night], .bedroom [data-morning] { transition: opacity 1.2s ease; }
+  .bedroom [data-pA], .bedroom [data-pB], .bedroom [data-pC] { transition: opacity .45s ease; }
+  .bedroom [data-phone] { transition: transform 1s ease; }
+  .bedroom .wig { transform-box: fill-box; transform-origin: center; }
+  .bedroom .wig.on { animation: thumb .5s ease-in-out infinite; }
+  @keyframes thumb { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) translateY(-1px); } }
+  .bedroom .z { font-size: 13px; font-weight: 800; fill: #cfe3ff; }
+  .bedroom [data-zzz] text { animation: zfloat 2.4s ease-in-out infinite; }
+  .bedroom [data-zzz] text:nth-child(2) { animation-delay: .5s; }
+  .bedroom [data-zzz] text:nth-child(3) { animation-delay: 1s; }
+  @keyframes zfloat { 0% { opacity: 0; transform: translateY(6px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-10px); } }
+  .bedroom .result { position: absolute; left: 50%; top: 50%; width: 62%; max-width: 210px; transform: translate(-50%,-50%) scale(.15); transform-origin: 30% 30%; opacity: 0; transition: transform .7s cubic-bezier(.2,.9,.3,1.2), opacity .3s; background: #fff; color: #191f28; border: 6px solid #191f28; border-radius: 22px; padding: 12px 12px 10px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .bedroom .result.show { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+  .result .r-h { font-size: 11px; color: #8b95a1; font-weight: 700; }
+  .result .r-big { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin: 2px 0; }
+  .result .r-time { font-size: 12px; color: #4e5968; }
+  .result .r-bar { margin: 8px 0 4px; height: 10px; border-radius: 5px; background: #e5e8eb; position: relative; overflow: hidden; }
+  .result .r-bar i { position: absolute; left: 12%; right: 6%; top: 0; bottom: 0; background: #3182f6; border-radius: 5px; }
+  .result .r-foot { font-size: 10.5px; color: #8b95a1; }
+  .sl-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .sl-chips span { font-size: 12.5px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); transition: .25s; }
+  .sl-chips span.ok { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); font-weight: 700; }
+  .sl-status { margin-top: 6px; font-size: 13.5px; min-height: 2.6em; }
+  .sl-status b { color: var(--brand); }
+
+
+  /* 채팅(카톡 느낌) */
+  .chat { background: #c3d5e6; box-shadow: 0 2px 14px rgba(0,0,0,.06); }
+  .chat-head { background: rgba(255,255,255,.4); border-bottom: 0; }
+  .chat-head b { color: #191f28; } .chat-head small { color: #4e5968; }
+  #chatBody { padding: 16px 14px 18px; gap: 10px; min-height: 0; }
+  .row { display: flex; align-items: flex-end; gap: 6px; transition: opacity .35s ease, transform .35s ease; }
+  .js .row.hide { opacity: 0; transform: translateY(8px); }
+  .row.me { justify-content: flex-end; }
+  .row.bot { align-items: flex-start; }
+  .row .ava { width: 36px; height: 36px; border-radius: 14px; background: var(--brand); color: #fff; font-weight: 700; display: grid; place-items: center; flex: none; font-size: 15px; }
+  .row .col { display: flex; flex-direction: column; gap: 4px; max-width: 78%; }
+  .row .nm { font-size: 12px; color: #4e5968; padding-left: 2px; }
+  .row .time { font-size: 10.5px; color: #556270; white-space: nowrap; align-self: flex-end; padding-bottom: 2px; }
+  .kb { position: relative; padding: 9px 12px; border-radius: 14px; font-size: 15px; line-height: 1.55; color: #191f28; box-shadow: 0 1px 1px rgba(0,0,0,.06); }
+  .row.me .kb { background: #ffe45c; max-width: 78%; border-top-right-radius: 4px; }
+  .row.bot .kb { background: #ffffff; border-top-left-radius: 4px; }
+  .js .kb.pending { color: transparent; }
+  .kb .dots { display: none; position: absolute; left: 12px; top: 12px; gap: 4px; }
+  .js .kb.pending .dots { display: flex; }
+  .kb .dots b { width: 6px; height: 6px; border-radius: 50%; background: #8b95a1; animation: dot 1s infinite ease-in-out; }
+  .kb .dots b:nth-child(2) { animation-delay: .15s; } .kb .dots b:nth-child(3) { animation-delay: .3s; }
+  @keyframes dot { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+  @media (prefers-color-scheme: dark) {
+    .chat { background: #1d2733; } .chat-head { background: rgba(255,255,255,.05); } .chat-head b { color: #f2f4f6; } .chat-head small, .row .nm, .row .time { color: #b0b8c1; }
+    .row.bot .kb { background: #2c3440; color: #f2f4f6; } .js .row.bot .kb.pending { color: transparent; }
+  }
+
+  /* 쇼핑라이브 단계 비교 */
+  .lv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .lv-col { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+  .lv-col.good { border-color: var(--brand); }
+  .lv-title { font-size: 13px; font-weight: 700; color: var(--sub); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .lv-col.good .lv-title { color: var(--brand); }
+  .lv-live { font-size: 11px; font-weight: 800; color: #fff; background: #f04452; padding: 2px 7px; border-radius: 6px; opacity: 0; transition: opacity .3s; }
+  .lv-live.on { opacity: 1; animation: livepulse 1s ease-in-out infinite; }
+  @keyframes livepulse { 50% { transform: scale(1.08); } }
+  .lv-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .lv-steps li { font-size: 13.5px; padding: 7px 10px; border-radius: 10px; background: var(--node); color: var(--muted); border: 1px solid transparent; transition: .25s; }
+  .lv-steps li.on { color: var(--brand); border-color: var(--brand); background: var(--brand-soft); font-weight: 700; }
+  .lv-steps li.done { color: var(--text); }
+  .lv-steps li.done::before { content: "✓ "; color: var(--green); font-weight: 700; }
+  .lv-steps li.end.on, .lv-steps li.end.done { color: #f04452; border-color: #f04452; background: var(--red-soft); font-weight: 700; }
+  /* 월미 관제 */
+  .ctl { background: #0f1a2b; border-radius: 12px; overflow: hidden; position: relative; max-width: 520px; margin: 0 auto; }
+  .ctl svg { display: block; width: 100%; height: auto; }
+  .ctl .trk { fill: none; stroke: #33445f; stroke-width: 9; }
+  .ctl .st circle { fill: #0f1a2b; stroke: #9fb3d1; stroke-width: 2.5; }
+  .ctl .st text { fill: #9fb3d1; font-size: 11px; font-family: inherit; }
+  .ctl .poll { fill: #9fe870; font-size: 11px; font-family: inherit; }
+  .ctl .train { transition: transform .45s ease; }
+  .ctl .door { transition: fill .2s; }
+  .ctl-info { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; justify-content: center; }
+  .ctl-info span { font-size: 12.5px; padding: 4px 9px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); }
+  .ctl-info span.hot { border-color: var(--green); color: var(--green); font-weight: 700; }
+
+  /* SSE 흐름 애니메이션 */
+  #flowSSE { position: relative; }
+  .cap-live { color: var(--green); font-weight: 700; margin-left: 6px; font-size: 12px; }
+  .node.screen { flex: 1 1 150px; min-width: 140px; }
+  .node .mini { margin-top: 6px; min-height: 40px; max-width: 220px; font-size: 12.5px; line-height: 1.5; padding: 6px 9px; border-radius: 10px; border-top-left-radius: 3px; background: var(--node); border: 1px solid var(--line); color: var(--text); display: grid; }
+  .node .mini > span { grid-area: 1 / 1; }
+  .node .mini .ghost { visibility: hidden; }
+  .node .mini .typing::after { content: '▍'; color: var(--brand); animation: blink .8s steps(1) infinite; }
+  /* 지도 keep-alive */
+  .mp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .mp-col { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+  .mp-col.good { border-color: var(--brand); }
+  .mp-title { font-size: 13px; font-weight: 700; color: var(--sub); margin-bottom: 8px; }
+  .mp-col.good .mp-title { color: var(--brand); }
+  .phone { margin: 0 auto; max-width: 210px; border: 6px solid #191f28; border-radius: 22px; overflow: hidden; background: #fff; }
+  .screen-area { position: relative; height: 200px; overflow: hidden; }
+  .map { position: absolute; inset: 0; background-color: #eef3e8; background-image: linear-gradient(#ffffff 0 0), linear-gradient(#ffffff 0 0), linear-gradient(#ffffff 0 0), linear-gradient(90deg, #dbe7f5 0 0); background-size: 100% 8px, 8px 100%, 100% 6px, 30% 100%; background-position: 0 60px, 70px 0, 0 140px, 100% 0; background-repeat: no-repeat; }
+  .map i { position: absolute; width: 12px; height: 12px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #f04452; box-shadow: 0 1px 2px rgba(0,0,0,.3); animation: pin .35s ease both; }
+  @keyframes pin { from { opacity: 0; transform: rotate(-45deg) translateY(-8px); } to { opacity: 1; transform: rotate(-45deg); } }
+  .loading { position: absolute; inset: 0; display: grid; place-items: center; background: #fff; color: #8b95a1; font-size: 12px; }
+  .loading::before { content: ""; width: 22px; height: 22px; border-radius: 50%; border: 3px solid #e5e8eb; border-top-color: #3182f6; animation: spin .8s linear infinite; margin-bottom: 30px; }
+  .loading span { position: absolute; top: 58%; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .page { position: absolute; inset: 0; padding: 12px; background: #fff; }
+  .page b { display: block; font-size: 13px; color: #191f28; margin-bottom: 8px; }
+  .page i { display: block; height: 10px; border-radius: 5px; background: #e5e8eb; margin: 8px 0; }
+  .tabbar { display: flex; border-top: 1px solid #e5e8eb; background: #fff; }
+  .tabbar span { flex: 1; text-align: center; font-size: 11px; padding: 7px 0; color: #8b95a1; }
+  .tabbar span.on { color: #3182f6; font-weight: 700; }
+  .mp-count { margin-top: 8px; text-align: center; font-size: 13px; color: var(--sub); }
+  .mp-count b { font-size: 18px; color: var(--text); margin-left: 4px; font-variant-numeric: tabular-nums; }
+  .mp-col.good .mp-count b { color: var(--brand); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  @media (max-width: 560px) {
+    .cmp { grid-template-columns: 1fr; }
+    .sl-grid { grid-template-columns: 1fr; }
+    .lv-grid { grid-template-columns: 1fr; }
+    .mp-grid { grid-template-columns: 1fr; }
+    .node.screen { min-width: 0; }
+    .pedo { width: 122px; right: 8px; top: 8px; padding: 6px; }
+    .walkscene { height: 210px; }
+    .bubble { min-height: 0; }
+    main { padding-top: 36px; }
+    h1 { font-size: 28px; }
+    h1 small { display: block; margin: 4px 0 0; }
+    .project { padding: 20px; }
+    .shots { margin: 20px -20px 0; padding: 4px 20px 8px; }
+    .shots img { height: 300px; }
+    .past { padding: 4px 20px; }
+    .ts { padding: 16px; }
+    .ts dl { grid-template-columns: 1fr; gap: 4px; }
+    .ts dt { width: fit-content; padding: 2px 10px; margin-top: 6px; }
+    .flow { flex-direction: column; align-items: stretch; }
+    .arrow { text-align: center; transform: rotate(90deg); }
+    .timeline div { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header>
+    <h1>김승용<small>JIN SHENGLONG</small></h1>
+    <p class="role">모바일 앱 개발자 · Flutter 2년 · Android 5년</p>
+    <div class="chat" aria-label="자기소개 채팅">
+      <div class="chat-head"><span class="avatar">김</span><div><b>김승용</b><small>모바일 앱 개발자 · 짧은 소개</small></div></div>
+      <div class="chat-body" id="chatBody">
+        <div class="row me hide"><span class="time">지금</span><div class="kb">어떤 개발자예요?</div></div>
+        <div class="row bot hide"><span class="ava">김</span><div class="col"><div class="nm">김승용</div><div class="kb pending">Android 네이티브 5년, Flutter 2년 모바일 앱 개발자예요. Flutter로 부동산 앱 「바로이집」과 근태 앱 「마이크루」를 만들었고, 그 전에는 고객사 400곳 이상이 쓰는 쇼핑몰 앱 빌더의 Android Core를 맡았어요.<i class="dots"><b></b><b></b><b></b></i></div></div><span class="time">지금</span></div>
+        <div class="row me hide"><span class="time">지금</span><div class="kb">제일 자신 있는 작업은요?</div></div>
+        <div class="row bot hide"><span class="ava">김</span><div class="col"><div class="nm">김승용</div><div class="kb pending">바로이집 AI 상담 채팅이요. 답변이 실시간으로 이어지도록 SSE 파서를 직접 짜고, 토큰을 50ms씩 묶어 그리고, 대화를 바꿔도 이전 답이 섞이지 않게 요청 ID로 걸렀어요.<i class="dots"><b></b><b></b><b></b></i></div></div><span class="time">지금</span></div>
+        <div class="row me hide"><span class="time">지금</span><div class="kb">AI로 짠 코드는 어떻게 믿어요?</div></div>
+        <div class="row bot hide"><span class="ava">김</span><div class="col"><div class="nm">김승용</div><div class="kb pending">2026년부터 구현은 Claude Code·Codex로 하지만, 어떻게 만들지와 제대로 됐는지는 제가 정하고 실기기로 확인해요. 푸시 묶음도 첫 방향을 카카오톡 실제 알림과 비교해서 바로잡았어요.<i class="dots"><b></b><b></b><b></b></i></div></div><span class="time">지금</span></div>
+      </div>
+    </div>
+    <div class="strengths">
+      <div class="strength"><b>실시간·위치 기능</b><span>AI 상담 채팅 SSE 스트리밍, WebSocket 채팅 SDK 연동, 지오펜스 자동 출퇴근</span></div>
+      <div class="strength"><b>Android 네이티브 5년</b><span>고객사 400곳 이상의 앱이 쓰는 공통 소스(Android Core) 담당. Flutter에서도 필요하면 패키지 대신 MethodChannel로 네이티브 API를 연결하는 방식을 고름</span></div>
+      <div class="strength"><b>출시와 운영</b><span>앱 2개를 App Store·Google Play에 올려 운영. 바로이집은 App Store 평점 4.7 · Google Play 다운로드 10만 회 이상(2026.11 스토어 공개 정보)</span></div>
+    </div>
+    <nav class="toc" aria-label="바로가기">
+      <a href="#baroizip">바로이집</a>
+      <a href="#mycrew">마이크루</a>
+      <a href="#byapps">바이앱스 Android Core</a>
+      <a href="#past">이전 프로젝트</a>
+      <a href="#ways">일하는 방식</a>
+      <a href="#skills">기술</a>
+      <a href="#career">경력</a>
+    </nav>
+  </header>
+
+  <!-- ───────── 1. 바로이집 ───────── -->
+  <h2 class="section" id="baroizip"><span class="num">01</span>바로이집</h2>
+  <article class="project">
+    <div class="p-head">
+      <img width="256" height="256" src="img/baro_icon.jpg" alt="바로이집 아이콘">
+      <div>
+        <h3>바로이집 — 부동산 정보 앱</h3>
+        <p>집주인을 위한 부동산 앱 · 중개수수료 견적 비교, 급매물 지도, 커뮤니티, AI 상담</p>
+      </div>
+    </div>
+    <dl class="meta">
+      <div><dt>기간</dt><dd>2024.09 ~ 2026.07</dd></div>
+      <div><dt>회사</dt><dd>㈜재파엑스</dd></div>
+      <div><dt>팀</dt><dd>개발자 2명 체제</dd></div>
+      <div><dt>역할</dt><dd>Flutter 앱 개발</dd></div>
+      <div><dt>개발 방식</dt><dd>2026년부터 AI 코딩 도구 활용</dd></div>
+    </dl>
+    <ul class="badges">
+      <li>Flutter</li><li>BLoC</li><li>Dio</li><li>SSE</li><li>WebSocket</li><li>Naver Maps</li><li>FCM</li><li>fl_chart</li>
+    </ul>
+    <div class="demo" id="demoBaro">
+      <div class="demo-head"><b>직접 보기 — AI 상담 답변이 실시간으로 이어지는 모습</b></div>
+      <div class="bz">
+        <div class="bz-room">
+          <svg viewBox="0 0 300 230" role="img" aria-label="소파에 앉아 휴대폰으로 AI 상담을 하는 장면 예시">
+            <rect width="300" height="230" fill="#fff3e6"/>
+            <g stroke="#1f1f1f" stroke-width="2.4" stroke-linejoin="round">
+              <rect x="168" y="20" width="114" height="88" rx="4" fill="#cfe8ff"/>
+              <rect x="178" y="52" width="30" height="56" fill="#f4f6f9"/><rect x="214" y="38" width="28" height="70" fill="#ffffff"/><rect x="248" y="60" width="26" height="48" fill="#f4f6f9"/>
+              <g fill="#a9d4ff" stroke-width="1.5">
+                <rect x="183" y="60" width="8" height="7"/><rect x="195" y="60" width="8" height="7"/><rect x="183" y="75" width="8" height="7"/><rect x="195" y="75" width="8" height="7"/><rect x="183" y="90" width="8" height="7"/><rect x="195" y="90" width="8" height="7"/>
+                <rect x="219" y="46" width="8" height="7"/><rect x="230" y="46" width="8" height="7"/><rect x="219" y="61" width="8" height="7"/><rect x="230" y="61" width="8" height="7"/><rect x="219" y="76" width="8" height="7"/><rect x="230" y="76" width="8" height="7"/><rect x="219" y="91" width="8" height="7"/><rect x="230" y="91" width="8" height="7"/>
+                <rect x="253" y="68" width="7" height="7"/><rect x="263" y="68" width="7" height="7"/><rect x="253" y="83" width="7" height="7"/><rect x="263" y="83" width="7" height="7"/>
+              </g>
+              <rect x="168" y="20" width="114" height="88" rx="4" fill="none" stroke-width="3"/>
+              <line x1="225" y1="20" x2="225" y2="108" stroke-width="3"/>
+            </g>
+            <rect x="0" y="198" width="300" height="32" fill="#e7d2b4"/>
+            <line x1="0" y1="198" x2="300" y2="198" stroke="#1f1f1f" stroke-width="2.4"/>
+            <g stroke="#1f1f1f" stroke-width="2.4" stroke-linejoin="round">
+              <rect x="240" y="168" width="30" height="30" rx="3" fill="#d9824e"/>
+              <ellipse cx="248" cy="150" rx="9" ry="17" fill="#7cc47a" transform="rotate(-18 248 150)"/><ellipse cx="262" cy="148" rx="9" ry="18" fill="#6ab86c" transform="rotate(16 262 148)"/><ellipse cx="255" cy="142" rx="8" ry="19" fill="#88cc8a"/>
+              <rect x="28" y="112" width="172" height="62" rx="16" fill="#f2a65a"/>
+              <rect x="32" y="158" width="164" height="26" rx="8" fill="#f7b874"/>
+              <rect x="14" y="134" width="26" height="52" rx="10" fill="#f2a65a"/><rect x="188" y="134" width="26" height="52" rx="10" fill="#f2a65a"/>
+              <rect x="30" y="184" width="8" height="12" fill="#7a5536"/><rect x="190" y="184" width="8" height="12" fill="#7a5536"/>
+            </g>
+            <g data-bwho transform="translate(92 192)"></g>
+            <g class="bz-mark" data-bmark transform="translate(138 58)">
+              <path d="M-14 -13 h28 a6 6 0 0 1 6 6 v14 a6 6 0 0 1 -6 6 h-16 l-7 7 v-7 h-5 a6 6 0 0 1 -6 -6 v-14 a6 6 0 0 1 6 -6 z" fill="#fff" stroke="#1f1f1f" stroke-width="2.2" stroke-linejoin="round"/>
+              <text x="0" y="5.5" text-anchor="middle" data-bmt>?</text>
+            </g>
+          </svg>
+        </div>
+        <div class="bz-pcol">
+          <div class="bz-phone">
+            <div class="bz-top"><img src="img/baro_icon.jpg" alt=""><b>AI 상담</b></div>
+            <div class="bz-chat">
+              <div class="bz-me" data-bme>집 내놓기 전에 뭘 먼저 보면 좋을까요?</div>
+              <div class="bz-bot" data-bbot><span class="bz-dots" data-bdots><i></i><i></i><i></i></span><span class="bz-live" data-blive></span></div>
+            </div>
+          </div>
+          <div class="bz-cap">휴대폰 화면 확대 · 예시</div>
+        </div>
+      </div>
+      <p class="demo-note">장면과 문장은 예시예요. 서버가 LLM 답변을 SSE로 보내면, 토큰이 오는 대로 50ms씩 묶어 화면에 이어 붙여요(아래 흐름도).</p>
+    </div>
+    <div class="shots" aria-label="바로이집 앱 화면">
+      <img loading="lazy" width="480" height="1039" src="img/baro1.jpg" alt="홈 화면">
+      <img loading="lazy" width="480" height="1039" src="img/baro2.jpg" alt="급매물 지도 화면">
+      <img loading="lazy" width="480" height="1039" src="img/baro3.jpg" alt="커뮤니티 화면">
+    </div>
+
+    <h4>제가 한 일</h4>
+    <ul class="work">
+      <li><b>AI 부동산 상담 채팅</b>(2025.12) — SSE 스트리밍으로 새로 만듦</li>
+      <li><b>채팅</b>(2026.05 ~ 07) — 상용 채팅 SDK에서 WebSocket 기반 사내 SDK로 옮기는 작업의 앱 쪽 연동 전체. 메시지 편집·리액션·관리자 권한(공지·고정·강제 삭제)·안 읽은 인원수 보정을 앱에서 다시 구현. 연동하며 찾은 SDK의 빈 부분은 문서로 정리해 SDK 담당 동료에게 전달(10여 건)</li>
+      <li><b>급매물 지도·차트</b> — Naver Maps 급매물 지도의 로딩·재초기화 개선, 매물 분포 복합 차트(fl_chart). 화면에 필요한 데이터를 정리해 백엔드와 API 형태를 맞추고 7·30·90일 집계와 포맷 변환은 앱에서 처리</li>
+      <li><b>그 외</b> — 홈·스플래시 개편, 톡방 UI</li>
+    </ul>
+
+    <div class="flow-box" id="flowSSE">
+      <div class="cap">AI 상담 채팅 — 답변이 화면에 나오기까지 <span class="cap-live">● 예시 재생 중</span></div>
+      <div class="flow">
+        <div class="node" data-node="src">서버<small>LLM 답변 SSE 전송</small></div>
+        <span class="arrow">→</span>
+        <div class="node" data-node="dio">Dio<small>바이트 스트림</small></div>
+        <span class="arrow">→</span>
+        <div class="node hl" data-node="parse">SSE 파서<small>직접 구현 · CRLF·여러 줄</small></div>
+        <span class="arrow">→</span>
+        <div class="node hl" data-node="buf">50ms 단위로 묶기<small>모아서 한 번에 그림</small></div>
+        <span class="arrow">→</span>
+        <div class="node screen" data-node="screen">채팅 화면<div class="mini" data-mini><span class="ghost" aria-hidden="true">시세 흐름을 먼저 보고, 주변 거래를 비교해 드릴게요. 같은 단지 최근 거래부터 정리해 볼게요.</span><span data-live>시세 흐름을 먼저 보고, 주변 거래를 비교해 드릴게요. 같은 단지 최근 거래부터 정리해 볼게요.</span></div></div>
+      </div>
+      <p class="flow-note">대화를 바꾸면 이전 스트림을 취소하고 늦게 온 응답은 요청 ID로 걸러 냄 · 401(토큰 만료)이면 토큰을 갱신하고 자동으로 다시 구독</p>
+    </div>
+
+    <div class="demo" id="demoStream">
+      <div class="demo-head"><b>직접 보기 — 왜 50ms씩 묶어서 그릴까</b><button type="button" class="replay" data-replay>다시 보기</button></div>
+      <div class="cmp">
+        <div class="cmp-col"><div class="cmp-title">토큰마다 다시 그리기</div><div class="bubble" data-out="a"></div><div class="counter">화면을 다시 그린 횟수<b data-count="a">0</b></div></div>
+        <div class="cmp-col good"><div class="cmp-title">50ms씩 묶어서 그리기</div><div class="bubble" data-out="b"></div><div class="counter">화면을 다시 그린 횟수<b data-count="b">0</b></div></div>
+      </div>
+      <p class="demo-note">같은 답변이 같은 속도로 도착하는 시뮬레이션이에요(토큰 속도는 예시). 묶어서 그려도 눈에는 똑같이 바로 보이고, 다시 그리는 횟수는 초당 20번 정도로 줄어요.</p>
+    </div>
+
+    <h4>문제 해결</h4>
+    <div class="ts">
+      <h5>AI 상담 채팅 — 테스트용 소켓 화면을 SSE 스트리밍으로 다시 만들기 (2025.12)</h5>
+      <dl>
+        <dt class="p">문제</dt><dd>넘겨받은 화면은 동료가 LLM 검증용으로 급히 만든 미출시 Socket.IO 화면이었고, 답변을 실시간으로 이어서 보여 줘야 했음</dd>
+        <dt class="c">판단</dt><dd>LLM 답변을 실시간으로 이어서 보여 주는 데는 SSE 스트리밍이 맞다고 보고 새로 만듦</dd>
+        <dt class="s">해결</dt><dd>Dio 바이트 스트림을 읽는 SSE 파서를 직접 구현하고, 토큰마다 화면을 다시 그리지 않도록 50ms 단위로 묶어 렌더링(위 흐름도)</dd>
+        <dt class="r">결과</dt><dd>답변이 토큰 단위로 바로 표시되어 체감 대기 시간이 줄어듦</dd>
+      </dl>
+    </div>
+    <div class="ts">
+      <h5>채팅 푸시 묶음 — 카카오톡 실제 알림을 보고 방향을 바로잡음 (2026.05 ~ 07)</h5>
+      <dl>
+        <dt class="p">문제</dt><dd>처음 잡은 방향은 같은 채팅방 알림을 최신 1개로 교체하는 것(collapse_key)이었음</dd>
+        <dt class="c">확인</dt><dd>카카오톡의 실제 알림을 Android·iOS에서 직접 비교해 보고, 최신 1개로 교체하는 방향이 틀렸음을 잡아냄</dd>
+        <dt class="s">해결</dt><dd>메시지를 쌓아서 보여 주도록 Android는 data-only 푸시 + MessagingStyle, iOS는 thread-id로 묶는 방식으로 변경</dd>
+      </dl>
+      <div class="demo" id="demoPush">
+        <div class="demo-head"><b>직접 보기 — 두 방식 비교</b>
+          <div class="seg" role="group" aria-label="방식 선택"><button type="button" data-mode="v1" aria-pressed="false">처음 방향: 최신 1개로 교체</button><button type="button" data-mode="v2" aria-pressed="true">바꾼 방식: 쌓아서 묶기</button></div>
+        </div>
+        <div class="lock"><div class="lock-time">9:41</div><div data-area></div></div>
+        <p class="demo-note">예시 메시지예요. 처음 방향에서는 새 메시지가 오면 앞의 메시지가 사라졌어요. 카카오톡처럼 쌓여 보이도록 바꿨어요.</p>
+      </div>
+    </div>
+    <div class="ts">
+      <h5>급매물 지도 — 탭을 바꿀 때마다 지도가 다시 뜨는 문제 (2025.09)</h5>
+      <dl>
+        <dt class="p">문제</dt><dd>여러 화면이 같은 지도를 조작해야 했고, 탭을 바꿀 때마다 지도(플랫폼 뷰)가 다시 만들어지며 초기화됨</dd>
+        <dt class="s">해결</dt><dd>지도에 보내는 명령을 명령 버스 하나로 모으고, 플랫폼 뷰를 보존(keep-alive)해 재초기화를 없앰. 카메라 영역·줌 단계에 맞춰 매물을 비동기로 불러오고, 카메라가 연속으로 움직이면 160ms 스로틀로 마지막 이동만 처리해 요청과 다시 그리기를 줄임</dd>
+      </dl>
+      <div class="demo" id="demoMap">
+        <div class="demo-head"><b>직접 보기 — 탭을 바꿨다가 돌아올 때</b></div>
+        <div class="mp-grid">
+          <div class="mp-col"><div class="mp-title">처음: 지도 보존 안 함</div>
+            <div class="phone"><div class="screen-area" data-scr></div><div class="tabbar"><span data-tab="홈">홈</span><span data-tab="급매물">급매물</span><span data-tab="커뮤니티">커뮤니티</span></div></div>
+            <div class="mp-count">지도 다시 만든 횟수 <b data-cnt>0</b></div></div>
+          <div class="mp-col good"><div class="mp-title">바꾼 뒤: 플랫폼 뷰 보존(keep-alive)</div>
+            <div class="phone"><div class="screen-area" data-scr></div><div class="tabbar"><span data-tab="홈">홈</span><span data-tab="급매물">급매물</span><span data-tab="커뮤니티">커뮤니티</span></div></div>
+            <div class="mp-count">지도 다시 만든 횟수 <b data-cnt>0</b></div></div>
+        </div>
+        <p class="demo-note">화면은 예시예요. 탭을 바꿨다 돌아올 때마다 지도(플랫폼 뷰)가 새로 만들어지며 초기화되던 것을, 지도 뷰를 보존해서 없앴어요.</p>
+      </div>
+    </div>
+
+    <div class="links">
+      <a class="primary" href="https://jinshenglongsw.github.io/baroizip/?stay">앱 소개 보기</a>
+      <a href="https://apps.apple.com/kr/app/id6736384689">App Store</a>
+      <a href="https://play.google.com/store/apps/details?id=com.realestateagent">Google Play</a>
+    </div>
+  </article>
+
+  <!-- ───────── 2. 마이크루 ───────── -->
+  <h2 class="section" id="mycrew"><span class="num">02</span>마이크루</h2>
+  <article class="project">
+    <div class="p-head">
+      <img width="256" height="256" src="img/mycrew_icon.jpg" alt="마이크루 아이콘">
+      <div>
+        <h3>마이크루 — 근태·연차·급여명세 앱</h3>
+        <p>회사에 도착하면 자동으로 출근 처리되는 근태 SaaS</p>
+      </div>
+    </div>
+    <dl class="meta">
+      <div><dt>기간</dt><dd>2025.04 ~ 05 초기 개발<br>2026.07 ~ 앱 담당</dd></div>
+      <div><dt>회사</dt><dd>㈜재파엑스</dd></div>
+      <div><dt>역할</dt><dd>직원용 앱(출퇴근·연차·급여명세), 스토어 출시</dd></div>
+      <div><dt>개발 방식</dt><dd>AI 코딩 도구(Claude Code·Codex) 활용 — 구현 방식 결정, 원인 파악, 실기기 검증, 배포는 직접</dd></div>
+    </dl>
+    <ul class="badges">
+      <li>Flutter</li><li>MethodChannel</li><li>Android Geofencing API</li><li>iOS CoreLocation</li><li>in_app_purchase</li><li>FCM</li>
+    </ul>
+    <div class="shots" aria-label="마이크루 앱 화면">
+      <img loading="lazy" width="480" height="1039" src="img/mycrew1.jpg" alt="자동 출근 화면">
+      <img loading="lazy" width="480" height="1039" src="img/mycrew2.jpg" alt="외근 신청 화면">
+      <img loading="lazy" width="480" height="1039" src="img/mycrew3.jpg" alt="급여명세서 화면">
+    </div>
+
+    <h4>제가 한 일</h4>
+    <ul class="work">
+      <li><b>지오펜스 자동 출퇴근</b> — 「회사에 도착하면 자동으로 출근」을 위해 Android/iOS가 제공하는 방식을 검토한 뒤 지오펜스로 결정. 안정성을 위해 Flutter 패키지 대신 Android Geofencing API·iOS CoreLocation을 MethodChannel로 연결하는 방식을 고름</li>
+      <li><b>구독 결제</b> — 앱 구매 흐름과 서버 검증 연동, 구매·갱신·환불·권한 회수 흐름을 샌드박스 실기기로 확인 (2026.10 무료 전환으로 현재 비활성)</li>
+      <li><b>스토어 출시·심사 대응</b> — App Store / Google Play 출시. 심사 반려(iOS EULA·환불 문구, Play 버전코드 중복) 대응·재제출</li>
+      <li><b>초기 개발</b>(2025.04 ~ 05) — 직원용 앱(출퇴근·연차·급여명세) 화면</li>
+    </ul>
+
+    <div class="demo" id="demoGeo">
+      <div class="demo-head"><b>직접 보기 — 회사 반경에 들어오면 자동 출근</b>
+        <div class="seg" role="group" aria-label="반경 선택"><button type="button" data-r="100" aria-pressed="false">100m</button><button type="button" data-r="150" aria-pressed="true">150m</button><button type="button" data-r="300" aria-pressed="false">300m</button></div>
+      </div>
+      <div class="geo">
+        <svg viewBox="0 0 480 270" role="img" aria-label="출근길에 회사 반경으로 걸어 들어가는 장면 예시">
+          <rect width="480" height="270" fill="#d9edff"/>
+          <g fill="#fff" stroke="#1f1f1f" stroke-width="2.4" stroke-linejoin="round">
+            <path d="M36 66 q0-13 15-13 q5-12 20-9 q13-1 15 11 q11 1 11 11 z"/>
+            <path d="M232 44 q0-11 13-11 q4-10 17-8 q11 0 13 10 q9 1 9 9 z"/>
+          </g>
+          <g fill="#bcd5ec">
+            <rect x="0" y="150" width="34" height="68"/><rect x="38" y="128" width="26" height="90"/><rect x="68" y="160" width="40" height="58"/>
+            <rect x="150" y="138" width="30" height="80"/><rect x="184" y="166" width="36" height="52"/><rect x="262" y="146" width="28" height="72"/><rect x="296" y="122" width="32" height="96"/>
+          </g>
+          <path class="fence" data-fence d="M275 218 A150 82 0 0 1 575 218 Z"/>
+          <text class="fence-label" data-flabel x="317" y="153" text-anchor="middle">반경 150m</text>
+          <g stroke="#1f1f1f" stroke-width="2.4">
+            <rect x="83" y="186" width="8" height="32" fill="#a0714f"/><circle cx="87" cy="178" r="17" fill="#7cc47a"/>
+            <rect x="223" y="190" width="8" height="28" fill="#a0714f"/><circle cx="227" cy="183" r="14" fill="#7cc47a"/>
+          </g>
+          <g stroke="#1f1f1f" stroke-width="2.6" stroke-linejoin="round">
+            <rect x="378" y="50" width="96" height="168" fill="#f4f6f9"/>
+            <rect x="394" y="58" width="64" height="22" rx="4" fill="#3182f6"/>
+            <g fill="#a9d4ff" stroke-width="2">
+              <rect x="388" y="88" width="20" height="15"/><rect x="416" y="88" width="20" height="15"/><rect x="444" y="88" width="20" height="15"/>
+              <rect x="388" y="111" width="20" height="15"/><rect x="416" y="111" width="20" height="15"/><rect x="444" y="111" width="20" height="15"/>
+              <rect x="388" y="134" width="20" height="15"/><rect x="416" y="134" width="20" height="15"/><rect x="444" y="134" width="20" height="15"/>
+            </g>
+            <rect x="410" y="170" width="32" height="48" fill="#5b7fa8"/><line x1="426" y1="170" x2="426" y2="218"/>
+          </g>
+          <text class="sign" x="426" y="74" text-anchor="middle">회사</text>
+          <rect x="0" y="218" width="480" height="52" fill="#ece4d6"/>
+          <line x1="0" y1="218" x2="480" y2="218" stroke="#1f1f1f" stroke-width="2.6"/>
+          <g class="enter" data-enter transform="translate(275 196)"><rect x="-26" y="-11" width="52" height="20" rx="10" fill="#3182f6" stroke="#1f1f1f" stroke-width="2"/><text x="0" y="3.5" text-anchor="middle">ENTER</text></g>
+          <g data-who transform="translate(40 240) scale(.95)"></g>
+        </svg>
+        <span class="dist" data-dist>08:51 · 회사까지 약 385m</span>
+        <div class="noti-m" data-noti><img src="img/mycrew_icon.jpg" alt=""><div><b>마이크루 · 출근 체크 완료 ✅</b><span>회사 도착이 감지되어 자동으로 출근 체크했습니다.</span></div></div>
+      </div>
+      <div class="geo-chain"><span>Flutter 앱</span><em>→</em><span>MethodChannel</span><em>→</em><span>Android Geofencing API · iOS CoreLocation</span><em>→</em><span>반경 진입(ENTER)</span><em>→</em><span>자동 출근</span></div>
+      <p class="demo-note">반경 100 / 150 / 300m는 데모 앱으로 삼성·iPhone에서 실제로 검증한 값이에요. 반경을 바꾸면 출근이 찍히는 지점이 달라져요. 장면·시각은 예시이고, 알림 문구는 앱이 실제로 보내는 출근 완료 알림 그대로예요.</p>
+    </div>
+
+    <h4>문제 해결</h4>
+    <div class="ts">
+      <h5>자동 출퇴근 — 제품에 넣기 전 실기기 검증</h5>
+      <dl>
+        <dt class="s">검증</dt><dd>제품에 넣기 전 데모 앱을 만들어 삼성·iPhone에서 반경 100/150/300m를 먼저 검증</dd>
+        <dt class="r">출시</dt><dd>0.42 버전은 휴대폰 두 대를 들고 직접 걸어서 테스트한 뒤 출시</dd>
+        <dt class="c">추적</dt><dd>실사용 중 자동 출근이 안 된 일을 계기로 진단 기록 10종을 새 권한 없이 추가하고, 실기기 데이터로 원인을 추적</dd>
+      </dl>
+    </div>
+    <div class="ts">
+      <h5>구독 결제 — 출시 전 샌드박스 실기기 확인에서 찾은 문제</h5>
+      <dl>
+        <dt class="p">문제</dt><dd>첫 샌드박스 구매가 서버 영수증 검증에서 21002로 실패</dd>
+        <dt class="c">원인</dt><dd>앱은 StoreKit2 JWS를 보내는데, 서버는 옛 verifyReceipt 방식으로 검증하고 있었음</dd>
+        <dt class="s">해결</dt><dd>검증 방식을 맞춰 수정하고, 서버 검증에 성공한 뒤에만 구매를 확정(completePurchase). 검증에 실패하면 구매가 미완료로 남아 스토어가 다음 실행 때 다시 보내 줌</dd>
+        <dt class="r">추가</dt><dd>같은 확인 과정에서 갱신 알림(DID_RENEW)이 originalTransactionId로 기존 구독에 이어지지 않아 버려지던 문제 등 2건을 발견하고 수정을 주도</dd>
+      </dl>
+    </div>
+
+    <div class="links">
+      <a class="primary" href="https://jinshenglongsw.github.io/mycrew/?stay">앱 소개 보기</a>
+      <a href="https://apps.apple.com/kr/app/id6745243196">App Store</a>
+      <a href="https://play.google.com/store/apps/details?id=com.jaepax.mycrew">Google Play</a>
+    </div>
+  </article>
+
+  <!-- ───────── 3. 바이앱스 ───────── -->
+  <h2 class="section" id="byapps"><span class="num">03</span>바이앱스 Android Core</h2>
+  <article class="project">
+    <div class="p-head">
+      <div>
+        <h3>쇼핑몰 앱 빌더 「바이앱스」 — Android 공통 소스</h3>
+        <p>Cafe24·고도몰 쇼핑몰과 자체몰을 앱으로 만들어 주는 서비스</p>
+      </div>
+    </div>
+    <dl class="meta">
+      <div><dt>기간</dt><dd>2021.11 ~ 2024.03</dd></div>
+      <div><dt>회사</dt><dd>이노티브아이엔씨 (개발팀 대리)</dd></div>
+      <div><dt>역할</dt><dd>Android Core 개발·유지보수</dd></div>
+      <div><dt>규모</dt><dd>고객사 400곳 이상의 앱이 같은 코드를 씀</dd></div>
+    </dl>
+    <ul class="badges">
+      <li>Android</li><li>Java</li><li>WebView · JS Interface</li><li>FCM</li><li>Custom View</li>
+    </ul>
+
+    <div class="demo" id="demoCore">
+      <div class="demo-head"><b>직접 보기 — Core 수정 하나가 퍼지는 범위</b><button type="button" class="replay" data-replay>다시 보기</button></div>
+      <div class="core-wrap">
+        <div class="core-box">Android Core<small>수정 1건</small></div>
+        <div class="core-plus">+ 고객사 설정 파일(앱 이름·버전·아이콘) → 빌드 · WebView + 앱 전용 기능(JS 연동)</div>
+        <div class="apps" data-apps></div>
+        <div class="core-count"><b data-n>0</b>곳+ 고객사 앱에 반영</div>
+        <div class="core-legend"><i></i>제가 Native UI로 다시 구현한 앱 (아뜨랑스·베니토)</div>
+      </div>
+      <p class="demo-note">아이콘은 바이앱스로 만든 실제 고객사 앱 중 일부예요(App Store 공개 아이콘 · 스토어에서 내려간 앱은 인터넷 아카이브에 남은 아이콘). 400곳 이상이 같은 Core를 써서, 수정마다 영향 범위를 먼저 확인한 뒤 고쳤어요.</p>
+    </div>
+
+    <h4>문제 해결</h4>
+    <div class="ts">
+      <h5>네이버 쇼핑라이브 — 웹뷰에서 Native SDK로 전환</h5>
+      <dl>
+        <dt class="p">문제</dt><dd>라이브를 WebView로 띄우면 쇼핑 엔진·스타일을 매번 웹에서 불러오느라 진입이 느렸고, 네이버가 Native SDK(베타)로 바꾸도록 요청</dd>
+        <dt class="s">해결</dt><dd>베타 SDK와 문서만으로 개발하고, 막히는 부분은 네이버 담당자와 메일로 직접 문의하며 해결</dd>
+        <dt class="r">결과</dt><dd>로딩 단계가 없어져 라이브 진입이 빨라짐. Core에 반영해 라이브 기능을 쓰는 고객사 앱에 적용</dd>
+      </dl>
+      <div class="demo" id="demoLive">
+        <div class="demo-head"><b>직접 보기 — 라이브에 들어가기까지</b></div>
+        <div class="lv-grid">
+          <div class="lv-col"><div class="lv-title">WebView 방식 <span class="lv-live">LIVE</span></div>
+            <ol class="lv-steps"><li>웹페이지 열기</li><li>쇼핑 엔진 불러오기</li><li>스타일 불러오기</li><li class="end">라이브 시작</li></ol></div>
+          <div class="lv-col good"><div class="lv-title">Native SDK <span class="lv-live">LIVE</span></div>
+            <ol class="lv-steps"><li>SDK 화면 열기</li><li class="end">라이브 시작</li></ol></div>
+        </div>
+        <p class="demo-note">단계 수를 비교한 예시예요(걸리는 시간은 예시). 웹에서 매번 쇼핑 엔진·스타일을 불러오던 단계가 없어져 라이브 진입이 빨라졌어요.</p>
+      </div>
+    </div>
+    <div class="ts">
+      <h5>Android 8.0 ~ 13 OS 버전별 푸시·권한 대응</h5>
+      <dl>
+        <dt class="p">문제</dt><dd>OS가 올라갈 때마다 알림 채널(8.0), 알림 권한(13), 위치·미디어 권한 요청 방식이 바뀜</dd>
+        <dt class="s">해결</dt><dd>버전별 규격에 맞춰 알림 표시와 권한 요청을 고쳐 Core에 반영. 삼성 기기 푸시 아이콘(흰 실루엣 규격)·뱃지 숫자(푸시 수신 시점에 갱신) 문제도 해결</dd>
+      </dl>
+    </div>
+
+    <h4>그 외</h4>
+    <ul class="work">
+      <li>이미 출시된 웹뷰 앱(아뜨랑스·베니토 등)의 주요 화면을 고객사 Figma 기준으로 Android Native UI(Custom View)로 다시 구현</li>
+      <li>고객사별 앱 빌드·커스텀 요청 개발, 통계·딥링크·SNS 로그인용 타사 SDK(Kakao·Facebook·Airbridge·WiseTracker·Adbrix·Adjust) 적용</li>
+      <li>주 1회 기술 공유회에서 Kotlin·React Native·Flutter 데모 발표(수개월간)</li>
+    </ul>
+  </article>
+
+  <!-- ───────── 이전 프로젝트 ───────── -->
+  <h2 class="section" id="past"><span class="num">04</span>이전 프로젝트</h2>
+  <div class="past">
+    <section>
+      <h3>한의건강관리서비스 — 야간 수면 자동 감지</h3>
+      <p class="sub">엔티시스 · Android</p>
+      <ul class="work">
+        <li>설정한 시각 이후 주변이 어둡고(소등) 휴대폰 움직임도 거의 없는 상태가 30분 이어지면 그 시점부터 수면으로 판정, 이후 휴대폰 움직임으로 기상 판정. 걸음 센서 간격으로 걷기/빠른 걷기/뛰기 구분</li>
+        <li>Foreground Service + 재부팅 후 자동 재시작으로 24시간 수집</li>
+      </ul>
+      <div class="demo" id="demoSleep">
+        <div class="demo-head"><b>직접 보기 — 센서로 판정하기</b><button type="button" class="replay" data-replay>다시 보기</button></div>
+        <div class="sl-grid">
+          <div class="sl-panel">
+            <div class="sl-title">걸음 센서 간격으로 걷기 / 빠른 걷기 / 뛰기 구분</div>
+            <div class="walkscene" data-walk>
+              <div class="layer far"></div><div class="layer mid"></div><div class="layer road"></div>
+              <svg class="runner" viewBox="0 0 100 130" aria-hidden="true"><g data-rwho transform="translate(46 125) scale(.84)"></g></svg>
+              <div class="pedo" aria-label="만보기">
+                <div class="pedo-h">📱 만보기 · 오늘</div>
+                <div class="row"><span>걷기</span><span><b data-c>0</b> 보</span></div>
+                <div class="row"><span>빠른 걷기</span><span><b data-c>0</b> 보</span></div>
+                <div class="row"><span>뛰기</span><span><b data-c>0</b> 보</span></div>
+              </div>
+            </div>
+            <div class="walk-state" data-wstate>걸음 간격이 길다 → <b>걷기</b></div>
+          </div>
+          <div class="sl-panel">
+            <div class="sl-title">야간 수면 자동 감지</div>
+            <div class="bedroom" data-sleep>
+              <svg viewBox="0 0 360 220" aria-hidden="true">
+                <rect width="360" height="220" fill="#f3ead8"/><rect y="190" width="360" height="30" fill="#d9c3a0"/><line x1="0" y1="190" x2="360" y2="190" stroke="#1f1f1f" stroke-width="2.4"/>
+                <g transform="translate(236 20)"><rect width="92" height="64" rx="4" fill="#ffffff" stroke="#1f1f1f" stroke-width="2.4"/>
+                  <g data-night><rect x="5" y="5" width="82" height="54" fill="#22315a"/><circle cx="64" cy="22" r="9" fill="#f6f1c8"/><circle cx="68" cy="19" r="8" fill="#22315a"/><circle cx="20" cy="15" r="1.3" fill="#fff"/><circle cx="36" cy="40" r="1.1" fill="#fff"/><circle cx="74" cy="46" r="1" fill="#fff"/></g>
+                  <g data-morning opacity="0"><rect x="5" y="5" width="82" height="54" fill="#ffd89c"/><circle cx="30" cy="46" r="11" fill="#ffb347"/></g>
+                  <rect x="45" y="5" width="2" height="54" fill="#fff"/><rect x="5" y="31" width="82" height="2" fill="#fff"/></g>
+                <g transform="translate(128 24)"><rect width="80" height="30" rx="7" fill="#191f28" stroke="#1f1f1f" stroke-width="2.4"/><text x="40" y="21" text-anchor="middle" class="clk" data-clock>23:00</text></g>
+                <rect x="6" y="146" width="40" height="44" rx="3" fill="#b08968" stroke="#1f1f1f" stroke-width="2.4"/><rect x="6" y="146" width="40" height="6" fill="#9c7656" stroke="#1f1f1f" stroke-width="2.4"/>
+                <rect x="23" y="118" width="4" height="28" fill="#8b6b4a" stroke="#1f1f1f" stroke-width="2.4"/><polygon points="12,104 38,104 33,118 17,118" fill="#f3d9a4" stroke="#1f1f1f" stroke-width="2.4" stroke-linejoin="round"/>
+                <rect x="50" y="150" width="262" height="40" rx="6" fill="#b08968" stroke="#1f1f1f" stroke-width="2.4"/><rect x="48" y="110" width="10" height="80" rx="4" fill="#9c7656" stroke="#1f1f1f" stroke-width="2.4"/>
+                <rect x="56" y="144" width="252" height="14" rx="6" fill="#f9fafb" stroke="#1f1f1f" stroke-width="2.4"/>
+                <ellipse cx="84" cy="141" rx="27" ry="9" fill="#ffffff" stroke="#1f1f1f" stroke-width="2.4"/>
+                <g data-pA>
+                  <path d="M96 136 Q140 118 200 126 Q260 132 304 136 L304 152 L96 152 Z" fill="#8fb3f0" stroke="#1f1f1f" stroke-width="2.4" stroke-linejoin="round"/>
+                  <circle cx="84" cy="127" r="15" fill="#fff" stroke="#1f1f1f" stroke-width="2.6"/><path d="M69 133 C65 117 75 109 86 110 C95 111 100 116 99.5 122 C94 118 88 117 83 119 C78 121 74 126 73 135 Z" fill="#262626" stroke="#1f1f1f" stroke-width="2.2" stroke-linejoin="round"/>
+                  <circle cx="90" cy="122" r="2.1" fill="#1f1f1f"/><circle cx="96" cy="125" r="2.1" fill="#1f1f1f"/><path d="M89 132 L94.5 132.6" stroke="#1f1f1f" stroke-width="1.8" stroke-linecap="round"/>
+                  <polyline points="100,136 110,120 112,106" fill="none" stroke="#1f1f1f" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="100,136 110,120 112,106" fill="none" stroke="#7fa6e3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="112" cy="105" r="4.4" fill="#fff" stroke="#1f1f1f" stroke-width="2"/>
+                </g>
+                <g data-pB opacity="0">
+                  <path d="M96 138 Q112 110 138 124 Q170 132 200 117 Q236 104 262 126 Q290 134 304 138 L304 152 L96 152 Z" fill="#8fb3f0" stroke="#1f1f1f" stroke-width="2.4" stroke-linejoin="round"/>
+                  <circle cx="84" cy="129" r="15" fill="#fff" stroke="#1f1f1f" stroke-width="2.6"/><path d="M69 135 C65 119 75 111 86 112 C95 113 100 118 99.5 124 C94 120 88 119 83 121 C78 123 74 128 73 137 Z" fill="#262626" stroke="#1f1f1f" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path d="M88 128 Q91 131 94 128" stroke="#1f1f1f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="95" cy="134" r="2.8" fill="#ff9e9e" opacity=".7"/>
+                </g>
+                <g data-pC opacity="0">
+                  <path d="M96 136 Q140 118 200 126 Q260 132 304 136 L304 152 L96 152 Z" fill="#8fb3f0" stroke="#1f1f1f" stroke-width="2.4" stroke-linejoin="round"/>
+                  <circle cx="84" cy="127" r="15" fill="#fff" stroke="#1f1f1f" stroke-width="2.6"/><path d="M69 133 C65 117 75 109 86 110 C95 111 100 116 99.5 122 C94 118 88 117 83 119 C78 121 74 126 73 135 Z" fill="#262626" stroke="#1f1f1f" stroke-width="2.2" stroke-linejoin="round"/>
+                  <circle cx="86" cy="122" r="2.1" fill="#1f1f1f"/><circle cx="92" cy="123" r="2.1" fill="#1f1f1f"/>
+                  <path d="M98 137 Q72 152 44 141" fill="none" stroke="#1f1f1f" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M98 137 Q72 152 44 141" fill="none" stroke="#7fa6e3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="140" r="4.4" fill="#fff" stroke="#1f1f1f" stroke-width="2"/>
+                </g>
+                <rect width="360" height="220" fill="#0b1220" opacity="0" data-dark/>
+                <polygon points="17,118 33,118 62,190 -12,190" fill="#ffe9a8" opacity=".38" data-lampglow/>
+                <circle cx="100" cy="116" r="24" fill="#9fdcff" opacity=".25" data-faceglow/>
+                <g data-phone style="transform: translate(104px, 84px) rotate(-12deg);"><g class="wig on"><rect width="13" height="22" rx="2.5" fill="#191f28"/><rect x="1.6" y="2" width="9.8" height="17" rx="1.2" fill="#9fdcff" data-screen/></g></g>
+                <g data-zzz opacity="0"><text x="104" y="112" class="z">z</text><text x="115" y="99" class="z">z</text><text x="127" y="85" class="z">Z</text></g>
+              </svg>
+              <div class="result" data-result>
+                <div class="r-h">어젯밤 수면</div>
+                <div class="r-big">7시간 17분</div>
+                <div class="r-time">23:43 잠듦 → 07:00 기상</div>
+                <div class="r-bar"><i></i></div>
+                <div class="r-foot">휴대폰이 움직여 기상으로 판정 · 예시 화면</div>
+              </div>
+            </div>
+            <div class="sl-chips"><span data-chip="dark">어두움</span><span data-chip="still">움직임 없음</span><span data-chip="min">30분 유지 0/30</span></div>
+            <div class="sl-status" data-sstatus>23:00 — 누워서 휴대폰 사용 중, 아직 판정 안 함</div>
+          </div>
+        </div>
+        <p class="demo-note">시각·화면은 예시예요. 설정한 시각 이후 어둡고 움직임 없는 상태가 30분 이어지면 그 시작 시점부터 수면으로 기록하고, 휴대폰이 움직이면 기상으로 판정해요.</p>
+      </div>
+      <div class="ts">
+        <h5>배터리 소모와 데이터 오염</h5>
+        <dl>
+          <dt class="p">문제</dt><dd>첫 버전은 배터리를 많이 쓰고, 이전 값이 다음 판정을 오염시킴</dd>
+          <dt class="c">원인</dt><dd>센서를 계속 켜 둔 채 값을 받고 있었음</dd>
+          <dt class="s">해결</dt><dd>판정에 필요한 시점에만 값을 읽고 바로 해제하는 방식으로 고침</dd>
+        </dl>
+      </div>
+    </section>
+    <section>
+      <h3>서울시 엠보팅 — App-to-App 본인인증</h3>
+      <p class="sub">엔티시스 · Android · iOS</p>
+      <ul class="work">
+        <li>블록체인 본인인증 SDK로 서울시민카드 앱과 App-to-App 인증 연동, Android/iOS 양쪽 스토어 출시. 입사 후 Swift를 익혀 iOS까지 담당</li>
+      </ul>
+      <div class="ts">
+        <h5>팝업 웹뷰가 로그인 상태를 못 받는 문제</h5>
+        <dl>
+          <dt class="p">문제</dt><dd>팝업(자식) 웹뷰로 열린 화면이 로그인 상태를 받지 못함</dd>
+          <dt class="s">해결</dt><dd>CookieManager로 쿠키를 동기화해 해결</dd>
+        </dl>
+      </div>
+    </section>
+    <section>
+      <h3>지자체 앱 — 서울장미축제·중랑구청·노원구청·수원시청</h3>
+      <p class="sub">엔티시스 · Android · iOS</p>
+      <ul class="work">
+        <li>신규 개발·유지보수 — 웹-앱 간 JavaScript Interface, 첨부파일 다운로드, Kakao/Naver 로그인 추가, 로그인 유지·크래시 버그 수정</li>
+      </ul>
+    </section>
+    <section>
+      <h3>월미모노레일 관제 앱</h3>
+      <p class="sub">포드림 · 2018.10 ~ 2019.05 · Android</p>
+      <ul class="work">
+        <li>관제실 서버와 OkHttp/REST로 통신해 5초 주기로 받은 차량 위치·궤도·도어 상태를 SurfaceView/Canvas로 직접 그려 실시간 표시</li>
+        <li>음성 인식(Android SpeechRecognizer)으로 조회 명령 입력</li>
+        <li>스마트 시큐리티 앱 단독 개발 — 열차·궤도·정차역 고장 정보를 현장 위치(FusedLocation)·사진과 묶어 서버로 신고</li>
+      </ul>
+      <div class="demo" id="demoMono">
+        <div class="demo-head"><b>직접 보기 — 관제 화면</b></div>
+        <div class="ctl">
+          <svg viewBox="0 0 360 190" aria-label="모노레일 관제 화면 예시" role="img">
+            <path class="trk" id="monoTrack" d="M90 40 H270 A60 60 0 0 1 270 160 H90 A60 60 0 0 1 90 40 Z"/>
+            <g class="st" data-st></g>
+            <g class="train" data-train><rect x="-15" y="-8" width="30" height="16" rx="5" fill="#ffcf33"/><rect class="door" x="-9" y="-4" width="7" height="8" rx="1" fill="#33445f"/><rect class="door" x="2" y="-4" width="7" height="8" rx="1" fill="#33445f"/></g>
+            <text class="poll" x="180" y="100" text-anchor="middle" data-poll>● 위치 수신 대기</text>
+            <text x="180" y="118" text-anchor="middle" fill="#5d7090" font-size="10">관제실 화면</text>
+          </svg>
+        </div>
+        <div class="ctl-info"><span data-pos>차량: 정거장 1</span><span data-door>도어: 닫힘</span><span>OkHttp/REST · 5초 주기</span><span>SurfaceView/Canvas로 직접 그림</span></div>
+        <p class="demo-note">화면은 예시예요. 관제실 서버에서 5초마다 받은 차량 위치·도어 상태를 직접 그려 보여 줬어요(데모는 빠르게 돌림).</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ───────── 일하는 방식 ───────── -->
+  <h2 class="section" id="ways"><span class="num">05</span>일하는 방식</h2>
+  <div class="ways">
+    <div class="way"><b>AI 코딩 도구와 일하는 방식</b><p>2026년부터 구현은 Claude Code·Codex로 하고, 어떻게 만들지·어디까지 하면 끝인지·제대로 됐는지는 제가 정하고 확인합니다. 샌드박스 결제 실패(21002)의 원인을 찾은 것, 푸시 묶음 첫 방향을 카카오톡 실제 알림과 비교해 바로잡은 것이 그 예입니다.</p></div>
+  </div>
+
+  <!-- ───────── 기술 ───────── -->
+  <h2 class="section" id="skills"><span class="num">06</span>기술</h2>
+  <table class="skills">
+    <tr><th>Flutter</th><td>Dart, BLoC, Dio, get_it, auto_route, freezed/json_serializable, MethodChannel(네이티브 연동)</td></tr>
+    <tr><th>Android</th><td>Java(5년), Kotlin(읽고 수정하는 수준) · WebView(JS Interface), FCM·알림, 권한, Foreground Service, 센서, Custom View·SurfaceView/Canvas, OkHttp</td></tr>
+    <tr><th>iOS</th><td>Swift(공공기관 앱 개발·출시)</td></tr>
+    <tr><th>기능</th><td>SSE 스트리밍, WebSocket 채팅 SDK 연동, Naver Maps, 인앱 결제(in_app_purchase), 지오펜스(Android Geofencing API · iOS CoreLocation), FCM 푸시(MessagingStyle · thread-id), fl_chart</td></tr>
+    <tr><th>출시·도구</th><td>App Store Connect, Google Play Console, Git(GitHub·GitLab), Android Studio, Xcode, Figma, Claude Code·Codex</td></tr>
+    <tr><th>언어</th><td>한국어(전 업무 한국어 사용), 중국어(원어민), 영어(기술 문서 읽기)</td></tr>
+  </table>
+
+  <!-- ───────── 경력 ───────── -->
+  <h2 class="section" id="career"><span class="num">07</span>경력</h2>
+  <div class="timeline">
+    <div><span class="when">2024.09 ~ 재직 중</span><span class="what"><b>㈜재파엑스 · 앱 개발자</b><span>바로이집·마이크루 Flutter 앱</span></span></div>
+    <div><span class="when">2021.11 ~ 2024.03</span><span class="what"><b>이노티브아이엔씨 · 개발팀 대리</b><span>바이앱스 Android Core</span></span></div>
+    <div><span class="when">2021.07 ~ 2021.09</span><span class="what"><b>프리랜서</b><span>Android 단기 프로젝트(건설현장 안전 관리 앱)</span></span></div>
+    <div><span class="when">2020.01 ~ 2021.03</span><span class="what"><b>엔티시스 · 연구개발지원팀 주임</b><span>공공기관·지자체 앱(Android/iOS)</span></span></div>
+    <div><span class="when">2018.10 ~ 2019.05</span><span class="what"><b>포드림 · 연구원</b><span>관제·보안·발전소 현장용 Android 앱</span></span></div>
+    <div><span class="when">2017.04 ~ 2018.08</span><span class="what"><b>엘아이에스 상해지사 · 설비 엔지니어 (비IT)</b><span>OLED 설비 고객사 현장 대응, 한중 기술 통역</span></span></div>
+    <div><span class="when">2015.10 ~ 2016.12</span><span class="what"><b>BlueMobi (중국 상해) · Android개발팀 사원</b><span>Android SI 앱</span></span></div>
+  </div>
+
+  <footer>
+    앱 화면은 각 앱의 App Store 등록 이미지입니다. 회사 내부 코드·문서는 넣지 않았습니다.
+  </footer>
+</main>
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function onVisible(el, fn) {
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) { fn(); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); fn(); } });
+    }, { threshold: 0.3 });
+    io.observe(el);
+  }
+  // 화면에 보이는 동안 계속 반복(보이지 않으면 멈춤)
+  function autoLoop(el, play, total, pause) {
+    var vis = false, timer = null, running = false;
+    function cycle() { timer = null; if (!vis) { running = false; return; } running = true; play(); timer = setTimeout(cycle, total + pause); }
+    if (reduce) { onVisible(el, play); return { restart: play }; }
+    if (!('IntersectionObserver' in window)) { vis = true; cycle(); }
+    else new IntersectionObserver(function (es) { es.forEach(function (e) { vis = e.isIntersecting; if (vis && !running) cycle(); }); }, { threshold: 0.25 }).observe(el);
+    return { restart: function () { clearTimeout(timer); vis = true; running = true; play(); timer = setTimeout(cycle, total + pause); } };
+  }
+  // 글자를 1~2자 토큰으로 나눔
+  function tokenize(text) {
+    var out = [], i = 0;
+    while (i < text.length) { var n = Math.random() < 0.5 ? 1 : 2; out.push(text.slice(i, i + n)); i += n; }
+    return out;
+  }
+  // 토큰이 무작위 간격으로 도착 → batchMs 마다 모아서 그림(batchMs=0 이면 토큰마다)
+  function stream(opts) {
+    var tokens = tokenize(opts.text), buf = '', shown = '', idx = 0, draws = 0, stopped = false;
+    var minGap = opts.minGap || 6, maxGap = opts.maxGap || 14;
+    function draw() { if (!buf) return; shown += buf; buf = ''; draws++; opts.render(shown, draws); }
+    var timer = null;
+    if (opts.batchMs) timer = setInterval(draw, opts.batchMs);
+    return new Promise(function (resolve) {
+      (function next() {
+        if (stopped) return;
+        if (idx >= tokens.length) { clearInterval(timer); draw(); resolve(); return; }
+        buf += tokens[idx++];
+        if (!opts.batchMs) draw();
+        setTimeout(next, minGap + Math.random() * (maxGap - minGap));
+      })();
+    });
+  }
+
+  /* ── 1. 채팅: 질문 → 「···」 → 답이 차례로(높이는 처음부터 고정) ── */
+  var cb = $('#chatBody');
+  if (cb) {
+    var now = new Date(), hh = now.getHours(), mm = now.getMinutes();
+    var tl = (hh < 12 ? '오전 ' : '오후 ') + ((hh % 12) || 12) + ':' + (mm < 10 ? '0' : '') + mm;
+    $all('.time', cb).forEach(function (t) { t.textContent = tl; });
+    var rowsC = $all('.row', cb);
+    if (reduce) { rowsC.forEach(function (r) { r.classList.remove('hide'); }); $all('.pending', cb).forEach(function (b) { b.classList.remove('pending'); }); }
+    else {
+      var t = 350;
+      rowsC.forEach(function (r) {
+        var isBot = r.classList.contains('bot');
+        setTimeout(function () { r.classList.remove('hide'); }, t);
+        if (isBot) { var b = $('.kb', r); setTimeout(function () { b.classList.remove('pending'); }, t + 480); t += 820; }
+        else t += 320;
+      });
+    }
+  }
+
+  /* ── 바로이집: 소파에서 질문 → 「···」 → 답변이 실시간으로 이어짐 ── */
+  var db = $('#demoBaro');
+  if (db) {
+    var bwho = $('[data-bwho]', db); bwho.innerHTML = personSVG({ sit: true, hold: true, badge: false, look: 'down', shirt: '#9be0b5', shirtB: '#7cc79a' });
+    var BP = personParts(bwho), bphs = $('[data-phs]', bwho), bmark = $('[data-bmark]', db), bmt = $('[data-bmt]', db);
+    var bme = $('[data-bme]', db), bbot = $('[data-bbot]', db), bdots = $('[data-bdots]', db), blive = $('[data-blive]', db);
+    var BTEXT = '먼저 우리 단지의 최근 거래 흐름을 볼게요. 그다음 주변 급매물과 비교하고, 중개사 수수료 견적을 받아 나란히 비교해 보시면 좋아요.';
+    var BT = [], BI = null;
+    function bAt(ms, fn) { BT.push(setTimeout(fn, ms)); }
+    function bMood(happy) { BP.mouth.setAttribute('d', happy ? 'M11 -88.5 Q15.5 -83.5 20 -88.5' : 'M11.5 -87.5 L19 -88'); BP.blush.setAttribute('opacity', happy ? '.75' : '0'); }
+    function bReset() {
+      BT.forEach(clearTimeout); BT = []; clearInterval(BI);
+      bme.classList.remove('show'); bbot.classList.remove('show'); bdots.style.display = ''; blive.textContent = ''; blive.classList.remove('typing');
+      bmark.classList.remove('show'); bmt.textContent = '?'; bphs.setAttribute('fill', '#56616f'); bMood(false);
+    }
+    function bFinal() { bme.classList.add('show'); bbot.classList.add('show'); bdots.style.display = 'none'; blive.textContent = BTEXT; bmark.classList.add('show'); bmt.textContent = '!'; bphs.setAttribute('fill', '#9fdcff'); bMood(true); }
+    function playBaro() {
+      bReset();
+      if (reduce) { bFinal(); return; }
+      bAt(300, function () { bphs.setAttribute('fill', '#9fdcff'); bmark.classList.add('show'); });
+      bAt(700, function () { bme.classList.add('show'); });
+      bAt(1400, function () { bbot.classList.add('show'); });
+      bAt(2200, function () {
+        bdots.style.display = 'none'; blive.classList.add('typing');
+        var toks = tokenize(BTEXT), i = 0, buf = '', shown = '';
+        function draw() { if (!buf) return; shown += buf; buf = ''; blive.textContent = shown; }
+        BI = setInterval(draw, 50);
+        (function next() {
+          if (i >= toks.length) { bAt(60, function () { clearInterval(BI); draw(); blive.classList.remove('typing'); bmt.textContent = '!'; bMood(true); }); return; }
+          buf += toks[i++];
+          BT.push(setTimeout(next, 35 + Math.random() * 55));
+        })();
+      });
+    }
+    autoLoop(db, playBaro, 6200, 3000);
+  }
+
+  /* ── 2-a. 바로이집: 토큰마다 vs 50ms 묶음 ── */
+  var ds = $('#demoStream');
+  if (ds) {
+    var TEXT = '답변이 토큰 단위로 도착하면 바로 이어서 보여 줍니다. 토큰이 올 때마다 화면을 다시 그리면 토큰 수만큼 그려야 하지만, 50ms씩 모아서 그리면 사람 눈에는 똑같이 실시간으로 보이면서 다시 그리는 횟수는 크게 줄어듭니다.';
+    var outA = $('[data-out="a"]', ds), outB = $('[data-out="b"]', ds), cA = $('[data-count="a"]', ds), cB = $('[data-count="b"]', ds);
+    var running = false;
+    function runStream() {
+      if (running) return; running = true;
+      outA.textContent = outB.textContent = ''; cA.textContent = cB.textContent = '0';
+      if (reduce) { outA.textContent = outB.textContent = TEXT; cA.textContent = '약 85'; cB.textContent = '약 45'; running = false; return; }
+      // 두 칸에 같은 토큰열을 같은 간격으로 흘림
+      var tokens = tokenize(TEXT), gaps = tokens.map(function () { return 16 + Math.random() * 14; });
+      var shownA = '', drawsA = 0, shownB = '', bufB = '', drawsB = 0, i = 0;
+      var tB = setInterval(function () { if (bufB) { shownB += bufB; bufB = ''; drawsB++; outB.textContent = shownB; cB.textContent = drawsB; } }, 50);
+      (function next() {
+        if (i >= tokens.length) {
+          setTimeout(function () { clearInterval(tB); if (bufB) { shownB += bufB; bufB = ''; drawsB++; outB.textContent = shownB; cB.textContent = drawsB; } running = false; }, 60);
+          return;
+        }
+        var tk = tokens[i];
+        shownA += tk; drawsA++; outA.textContent = shownA; cA.textContent = drawsA;
+        bufB += tk;
+        setTimeout(next, gaps[i++]);
+      })();
+    }
+    var lpS = autoLoop(ds, runStream, 1600, 3200);
+    $('[data-replay]', ds).addEventListener('click', function () { lpS.restart(); });
+  }
+
+  /* ── 3-a. 바로이집: 푸시 묶음 v1/v2 ── */
+  var dp = $('#demoPush');
+  if (dp) {
+    var MSGS = ['내일 집 보러 몇 시에 가요?', '저는 2시 이후면 다 돼요', '주차는 가능한가요?', '확인 부탁드려요!'];
+    var area = $('[data-area]', dp), modeBtns = $all('.seg button', dp), mode = 'v2', timers = [];
+    function clear() { timers.forEach(clearTimeout); timers = []; area.innerHTML = ''; }
+    function card(lines, count) {
+      var html = '<div class="noti"><div class="noti-top"><i>바</i><span>바로이집</span><span>지금</span></div><b>강남 집주인 톡방' + (count > 1 ? ' · 메시지 ' + count + '개' : '') + '</b>';
+      lines.forEach(function (l) { html += '<div class="line' + (l.lost ? ' lost' : '') + '">민지: ' + l.t + '</div>'; });
+      return html + '</div>';
+    }
+    function play() {
+      clear();
+      var n = reduce ? MSGS.length : 0;
+      function render(k) {
+        if (mode === 'v1') area.innerHTML = card([{ t: MSGS[k - 1] }], 1);
+        else area.innerHTML = card(MSGS.slice(0, k).map(function (t) { return { t: t }; }), k);
+      }
+      if (reduce) { render(MSGS.length); return; }
+      MSGS.forEach(function (_, k) { timers.push(setTimeout(function () { render(k + 1); }, 300 + k * 1100)); });
+    }
+    modeBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        mode = b.getAttribute('data-mode');
+        modeBtns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        play();
+      });
+    });
+    autoLoop(dp, play, 3700, 2600);
+  }
+
+  /* ── 공통 인물(굵은 외곽선·흰 얼굴·점 눈) — 발끝이 (0,0), 오른쪽을 봄. 엉덩이 (0,-34)·어깨 (0,-66) 기준으로 팔다리를 돌림 ── */
+  // o: shirt·shirtB·pants·pantsB(색), phone(흔드는 손에 휴대폰), sit(앉음), hold(두 손으로 휴대폰), badge(사원증, 기본 켬), look('down' 이면 아래를 봄)
+  function personSVG(o) {
+    o = o || {};
+    var K = '#1f1f1f', shirt = o.shirt || '#8ec5ff', shirtB = o.shirtB || '#6fa9e6', pants = o.pants || '#3a4866', pantsB = o.pantsB || '#2c3852';
+    function ln(pts, c, w) {
+      var a = ' points="' + pts + '" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+      return '<polyline' + a + ' stroke="' + K + '" stroke-width="' + (w + 4.6) + '"/><polyline' + a + ' stroke="' + c + '" stroke-width="' + w + '"/>';
+    }
+    function shoe(x, y) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="9" ry="4.8" fill="#2b2b2b" stroke="' + K + '" stroke-width="2.2"/>'; }
+    function hand(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="5.4" fill="#fff" stroke="' + K + '" stroke-width="2.4"/>'; }
+    function phoneG(tr, w, h) {
+      return '<g transform="' + tr + '"><g class="buzz" data-buzz><rect x="0" y="0" width="' + w + '" height="' + h + '" rx="2.4" fill="#2b2b2b" stroke="' + K + '" stroke-width="1.9"/>' +
+        '<rect x="2.3" y="2.6" width="' + (w - 4.6) + '" height="' + (h - 6) + '" rx="1.1" fill="#56616f" data-phs/></g></g>';
+    }
+    function leg(tag, c) {
+      return '<g data-' + tag + '>' + (o.sit ? ln('0,-34 23,-34 23,-8', c, 8.5) + shoe(27.5, -4) : ln('0,-34 0,-7', c, 8.5) + shoe(4.5, -4)) + '</g>';
+    }
+    function arm(tag, c, front) {
+      if (o.hold) return '<g data-' + tag + '>' + ln(front ? '0,-66 9,-47 21,-61' : '0,-66 5,-48 15,-63', c, 7) + hand(front ? 21 : 15, front ? -61 : -63) + '</g>';
+      return '<g data-' + tag + '>' + ln('0,-66 0,-43', c, 7) + (front && o.phone ? phoneG('translate(0 -47)', 11, 18) : '') + hand(0, -41) + '</g>';
+    }
+    var ey = o.look === 'down' ? -95 : -98, ex = o.look === 'down' ? 1 : 0;
+    return '<g data-body>' +
+      leg('legB', pantsB) + arm('armB', shirtB, false) + leg('legF', pants) +
+      '<rect x="-14.5" y="-77" width="29" height="47" rx="11" fill="' + shirt + '" stroke="' + K + '" stroke-width="2.6"/>' +
+      (o.badge === false ? '' : '<path d="M-5 -75 L2 -61 L9 -75" fill="none" stroke="#3182f6" stroke-width="1.8"/><rect x="-2.5" y="-62" width="9.5" height="11.5" rx="1.6" fill="#fff" stroke="' + K + '" stroke-width="1.7"/><rect x="-0.5" y="-59.5" width="5.5" height="2.2" fill="#3182f6"/>') +
+      '<circle cx="3" cy="-100" r="23" fill="#fff" stroke="' + K + '" stroke-width="2.8"/>' +
+      '<path d="M-19 -93 C-25 -113 -12 -127 4 -126 C18 -125 28 -117 26.5 -104 C20 -110 12 -111 6 -108 C2 -112 -6 -111 -10 -104 C-13 -100 -15 -97 -19 -93 Z" fill="#262626" stroke="' + K + '" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<circle cx="' + (11 + ex) + '" cy="' + ey + '" r="2.6" fill="' + K + '"/><circle cx="' + (20 + ex) + '" cy="' + ey + '" r="2.6" fill="' + K + '"/>' +
+      '<circle cx="22.5" cy="-90.5" r="3.4" fill="#ff9e9e" opacity="0" data-blush/>' +
+      '<path d="M11.5 -87.5 L19 -88" stroke="' + K + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="' + K + '" fill-opacity="0" data-mouth/>' +
+      (o.hold ? phoneG('translate(12 -84) rotate(-8)', 12, 20) : '') +
+      arm('armF', shirt, true) +
+      '</g>';
+  }
+  function personParts(root) {
+    return { body: $('[data-body]', root), legF: $('[data-legF]', root), legB: $('[data-legB]', root), armF: $('[data-armF]', root), armB: $('[data-armB]', root), mouth: $('[data-mouth]', root), blush: $('[data-blush]', root) };
+  }
+  // 걷는 자세: ph(위상), leg·arm(흔드는 각도), bob(위아래), lean(앞으로 기울기)
+  function walkPose(P, ph, leg, arm, bob, lean) {
+    var sn = Math.sin(ph);
+    P.legF.setAttribute('transform', 'rotate(' + (leg * sn).toFixed(2) + ' 0 -34)');
+    P.legB.setAttribute('transform', 'rotate(' + (-leg * sn).toFixed(2) + ' 0 -34)');
+    P.armF.setAttribute('transform', 'rotate(' + (-arm * sn).toFixed(2) + ' 0 -66)');
+    P.armB.setAttribute('transform', 'rotate(' + (arm * sn).toFixed(2) + ' 0 -66)');
+    P.body.setAttribute('transform', 'translate(0 ' + (-bob * Math.abs(Math.cos(ph))).toFixed(2) + ') rotate(' + (lean || 0).toFixed(2) + ' 0 0)');
+  }
+
+  /* ── 2-b·3-b. 마이크루: 출근길 — 회사 반경(돔)에 들어서면 휴대폰에 알림 ── */
+  var dg = $('#demoGeo');
+  if (dg) {
+    var DOOR = 426, GROUND = 218, X0 = 40, X1 = 392, WDUR = 6600;
+    var who = $('[data-who]', dg); who.innerHTML = personSVG({ phone: true });
+    var GP = personParts(who), buzz = $('[data-buzz]', dg), phs = $('[data-phs]', dg);
+    var fence = $('[data-fence]', dg), flabel = $('[data-flabel]', dg), enter = $('[data-enter]', dg), distEl = $('[data-dist]', dg), noti = $('[data-noti]', dg);
+    var rBtns = $all('.seg button', dg), radius = 150, rafG = null, entered = false;
+    function clockAt(t) { var m = 51 + Math.floor(t * 7); return '08:' + (m < 10 ? '0' : '') + m; }
+    function setFence() {
+      var r = radius, ry = Math.min(r * 0.55, 165);
+      fence.setAttribute('d', 'M' + (DOOR - r) + ' ' + GROUND + ' A' + r + ' ' + ry + ' 0 0 1 ' + (DOOR + r) + ' ' + GROUND + ' Z');
+      flabel.setAttribute('x', Math.min(DOOR - r * 0.72, 340)); flabel.setAttribute('y', GROUND - ry * 0.72 - 6); flabel.textContent = '반경 ' + r + 'm';
+    }
+    function mood(happy) {
+      GP.mouth.setAttribute('d', happy ? 'M11 -88.5 Q15.5 -83.5 20 -88.5' : 'M11.5 -87.5 L19 -88');
+      GP.blush.setAttribute('opacity', happy ? '.75' : '0');
+    }
+    function placeG(t, ph) {
+      var x = X0 + (X1 - X0) * t, m = Math.round(DOOR - x), inside = m <= radius;
+      who.setAttribute('transform', 'translate(' + x.toFixed(1) + ' 240) scale(.95)');
+      var moving = t < 1, k = moving ? 1 : 0;
+      walkPose(GP, ph, 24 * k, 20 * k, 2.2 * k, 0);
+      distEl.textContent = clockAt(t) + ' · ' + (moving ? '회사까지 약 ' + m + 'm' : '회사 도착');
+      fence.classList.toggle('on', inside);
+      if (inside && !entered) {
+        entered = true; enter.setAttribute('transform', 'translate(' + x.toFixed(1) + ' 102)');
+        enter.classList.add('show'); noti.classList.add('show'); buzz.classList.add('on'); phs.setAttribute('fill', '#9fdcff'); mood(true);
+        setTimeout(function () { buzz.classList.remove('on'); enter.classList.remove('show'); }, 1100);
+      }
+    }
+    function resetG() {
+      entered = false; noti.classList.remove('show'); enter.classList.remove('show'); buzz.classList.remove('on'); phs.setAttribute('fill', '#56616f'); mood(false);
+    }
+    function walkG() {
+      cancelAnimationFrame(rafG); setFence(); resetG();
+      if (reduce) { placeG(1, 0); return; }
+      var start = null, ph = 0, last = null;
+      rafG = requestAnimationFrame(function step(ts) {
+        if (start === null) { start = ts; last = ts; }
+        var dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+        var t = Math.min(1, (ts - start) / WDUR);
+        ph += 2 * Math.PI * 1.45 * dt;
+        placeG(t, ph);
+        if (t < 1) rafG = requestAnimationFrame(step);
+      });
+    }
+    rBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        radius = +b.getAttribute('data-r');
+        rBtns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        lpG.restart();
+      });
+    });
+    setFence(); placeG(0, 0);
+    var lpG = autoLoop(dg, walkG, WDUR + 200, 3000);
+  }
+
+  /* ── 2-c. 바이앱스: Core 수정 → 실제 고객사 앱 아이콘이 뒤집히며 나타남 ── */
+  var CLIENTS = [["d01", "러브패리스", false], ["d02", "바이앱스 고객사 앱", false], ["d03", "안나앤모드", false], ["d04", "퓨어다 - 여성의류쇼핑몰", false], ["d05", "오즈키즈", false], ["d06", "11am", false], ["d07", "SONA", false], ["d08", "레미떼", false], ["d09", "불량소녀", false], ["d10", "페미니크", false], ["d11", "보가", false], ["d12", "뮤즈12", false], ["d13", "바이앱스 고객사 앱", false], ["d14", "바이앱스 고객사 앱", false], ["d15", "더에르고x링크맘", false], ["d16", "바이더알 ByTheR", false], ["d17", "착한구두", false], ["d18", "메이비베이비 MAYBE BABY", false], ["d19", "asclo 애즈클로", false], ["d20", "어바웃썸", false], ["d21", "아뜨랑스", true], ["d22", "더팬츠 (THE PANTS)", false], ["d23", "쿠키마루", false], ["d24", "WBSKIN", false], ["d25", "베니토", true], ["d26", "BENUET (베뉴엣)", false], ["d27", "커먼유니크", false], ["d28", "바이앱스 고객사 앱", false], ["d29", "시크라인", false], ["d30", "메리어라운드", false], ["d31", "JOLSE", false], ["d32", "바이앱스 고객사 앱", false], ["d33", "플라이모델", false], ["d34", "미스터스트릿", false], ["d35", "붐스타일 - 남성의류쇼핑몰", false], ["d36", "시크드 chicde", false], ["d37", "deepny", false], ["d38", "키작은남자", false], ["d39", "세컨드세컨", false], ["d40", "바이앱스 고객사 앱", false], ["d41", "바이앱스 고객사 앱", false], ["d42", "쥬디앤폴", false], ["d43", "메롱샵", false], ["d44", "핫핑", false]];
+  var dc = $('#demoCore');
+  if (dc) {
+    var grid = $('[data-apps]', dc), num = $('[data-n]', dc), N = CLIENTS.length;
+    CLIENTS.forEach(function (c) {
+      var t = document.createElement('div'); t.className = 'tile' + (c[2] ? ' mine' : ''); t.title = c[1];
+      t.innerHTML = '<div class="in"><div class="fc"></div><div class="bk"><img loading="lazy" alt="' + c[1] + '" src="img/clients/' + c[0] + '.png"></div></div>';
+      grid.appendChild(t);
+    });
+    var more = document.createElement('div'); more.className = 'tile more';
+    more.innerHTML = '<div class="in"><div class="fc"></div><div class="bk">400곳+</div></div>'; grid.appendChild(more); N += 1;
+    var tiles = $all('.tile', grid), tms = [], STEP = 45, HOLD = 3200;
+    function spread() {
+      tms.forEach(clearTimeout); tms = [];
+      tiles.forEach(function (d) { d.classList.remove('on'); }); num.textContent = '0';
+      if (reduce) { tiles.forEach(function (d) { d.classList.add('on'); }); num.textContent = '400'; return; }
+      var order = tiles.map(function (_, i) { return i; }).sort(function () { return Math.random() - 0.5; });
+      order.forEach(function (i, j) {
+        tms.push(setTimeout(function () { tiles[i].classList.add('on'); num.textContent = Math.round((j + 1) / N * 400); }, 300 + j * STEP));
+      });
+      var back = 300 + N * STEP + 600 + HOLD;
+      tms.push(setTimeout(function () { num.textContent = '0'; }, back));
+      order.forEach(function (i, j) { tms.push(setTimeout(function () { tiles[i].classList.remove('on'); }, back + j * 12)); });
+    }
+    var lpC = autoLoop(dc, spread, 300 + N * STEP + 600 + HOLD + N * 12 + 700, 300);
+    $('[data-replay]', dc).addEventListener('click', function () { lpC.restart(); });
+  }
+
+  /* ── 바로이집: SSE 답변이 채팅 화면에 이어서 나타남(50ms마다 묶어서 그림) ── */
+  var fs = $('#flowSSE');
+  if (fs) {
+    var live = $('[data-live]', fs), FT = null, FI = null;
+    var FTEXT = live.textContent;
+    function playFlow() {
+      clearTimeout(FT); clearInterval(FI);
+      if (reduce) { live.textContent = FTEXT; return; }
+      live.textContent = ''; live.classList.add('typing');
+      var toks = tokenize(FTEXT), i = 0, buf = '', shown = '';
+      function draw() { if (!buf) return; shown += buf; buf = ''; live.textContent = shown; }
+      FI = setInterval(draw, 50);
+      (function next() {
+        if (i >= toks.length) { FT = setTimeout(function () { clearInterval(FI); draw(); live.classList.remove('typing'); }, 60); return; }
+        buf += toks[i++];
+        FT = setTimeout(next, 35 + Math.random() * 55);
+      })();
+    }
+    autoLoop(fs, playFlow, 3200, 2600);
+  }
+
+  /* ── 바로이집: 지도 keep-alive 비교 ── */
+  var dmp = $('#demoMap');
+  if (dmp) {
+    var mcols = $all('.mp-col', dmp), MPT = [];
+    var PINS = [[30, 40], [120, 70], [70, 120], [150, 150], [40, 170], [160, 30]];
+    function mapHTML() { return '<div class="map">' + PINS.map(function (p, i) { return '<i style="left:' + p[0] + 'px;top:' + p[1] + 'px;animation-delay:' + (i * 60) + 'ms"></i>'; }).join('') + '</div>'; }
+    function pageHTML(name) { return '<div class="page"><b>' + name + '</b><i></i><i style="width:70%"></i><i></i><i style="width:55%"></i></div>'; }
+    function setTab(col, tab) { $all('[data-tab]', col).forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-tab') === tab); }); }
+    function playMap() {
+      MPT.forEach(clearTimeout); MPT = [];
+      mcols.forEach(function (col, ci) {
+        var scr = $('[data-scr]', col), cnt = $('[data-cnt]', col), keep = ci === 1, n = 1;
+        scr.innerHTML = mapHTML(); setTab(col, '급매물'); cnt.textContent = '1';
+        if (reduce) { cnt.textContent = keep ? '1' : '3'; return; }
+        var mapNode = scr.firstChild;
+        var seq = ['홈', '급매물', '커뮤니티', '급매물'], t = 1400;
+        seq.forEach(function (tab) {
+          MPT.push(setTimeout(function () {
+            setTab(col, tab);
+            if (tab !== '급매물') { if (keep) { mapNode.style.display = 'none'; scr.insertAdjacentHTML('beforeend', pageHTML(tab)); } else scr.innerHTML = pageHTML(tab); return; }
+            if (keep) { $all('.page', scr).forEach(function (p) { p.remove(); }); mapNode.style.display = ''; return; }
+            n++; cnt.textContent = n;
+            scr.innerHTML = '<div class="loading"><span>지도 다시 불러오는 중…</span></div>';
+            MPT.push(setTimeout(function () { scr.innerHTML = mapHTML(); }, 1100));
+          }, t));
+          t += 1500;
+        });
+      });
+    }
+    autoLoop(dmp, playMap, 1400 + 4 * 1500 + 600, 1800);
+  }
+
+  /* ── 쇼핑라이브: WebView 4단계 vs SDK 2단계 ── */
+  var dl = $('#demoLive');
+  if (dl) {
+    var cols = $all('.lv-col', dl), LT = [];
+    function playLive() {
+      LT.forEach(clearTimeout); LT = [];
+      cols.forEach(function (c) {
+        var lis = $all('li', c), badge = $('.lv-live', c);
+        lis.forEach(function (li) { li.classList.remove('on', 'done'); }); badge.classList.remove('on');
+        if (reduce) { lis.forEach(function (li) { li.classList.add('done'); }); badge.classList.add('on'); return; }
+        lis.forEach(function (li, k) {
+          LT.push(setTimeout(function () { if (k) lis[k - 1].classList.replace('on', 'done'); li.classList.add('on'); if (k === lis.length - 1) badge.classList.add('on'); }, 300 + k * 900));
+        });
+      });
+    }
+    autoLoop(dl, playLive, 300 + 4 * 900, 2600);
+  }
+
+  /* ── 월미모노레일: 5초 주기 수신(데모는 빠르게) → 위치·도어 표시 ── */
+  var dm = $('#demoMono');
+  if (dm) {
+    var trk = $('#monoTrack'), L = trk.getTotalLength(), stG = $('[data-st]', dm), train = $('[data-train]', dm), doors = $all('.door', dm);
+    var pollT = $('[data-poll]', dm), posT = $('[data-pos]', dm), doorT = $('[data-door]', dm);
+    for (var k = 0; k < 4; k++) {
+      var pt = trk.getPointAtLength(L * k / 4), ns = 'http://www.w3.org/2000/svg';
+      var g = document.createElementNS(ns, 'g'); var c = document.createElementNS(ns, 'circle'); c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.setAttribute('r', 7);
+      var t = document.createElementNS(ns, 'text'); t.setAttribute('x', pt.x); t.setAttribute('y', pt.y + (pt.y < 100 ? -14 : 24)); t.setAttribute('text-anchor', 'middle'); t.textContent = '정거장 ' + (k + 1);
+      g.appendChild(c); g.appendChild(t); stG.appendChild(g);
+    }
+    var STEPS = 12, step = 0, n = 0, MT = null;
+    function place() {
+      var pt = trk.getPointAtLength(L * (step % STEPS) / STEPS), pt2 = trk.getPointAtLength((L * (step % STEPS) / STEPS + 2) % L);
+      var ang = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI;
+      train.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')');
+      var atSt = step % 3 === 0, stNo = (Math.floor(step / 3) % 4) + 1;
+      posT.textContent = atSt ? '차량: 정거장 ' + stNo + ' 정차' : '차량: 정거장 ' + stNo + ' → ' + (stNo % 4 + 1) + ' 이동 중';
+      doors.forEach(function (d) { d.setAttribute('fill', atSt ? '#9fe870' : '#33445f'); });
+      doorT.textContent = atSt ? '도어: 열림' : '도어: 닫힘'; doorT.classList.toggle('hot', atSt);
+    }
+    function tick() { n++; step++; pollT.textContent = '● 위치 수신 #' + n + ' (5초 주기)'; place(); }
+    place();
+    if (!reduce) {
+      var vis2 = false;
+      new IntersectionObserver(function (es) { es.forEach(function (e) { vis2 = e.isIntersecting; if (vis2 && !MT) MT = setInterval(function () { if (vis2) tick(); else { clearInterval(MT); MT = null; } }, 1300); }); }, { threshold: 0.25 }).observe(dm);
+    }
+  }
+
+  /* ── 걷기·빠른 걷기·뛰기 (사람은 제자리, 배경이 움직임) ── */
+  function hm(min) { min = Math.floor(((min % 1440) + 1440) % 1440); var h = Math.floor(min / 60), m = min % 60; return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m; }
+  var wsc = $('[data-walk]');
+  if (wsc) {
+    var rwho = $('[data-rwho]', wsc); rwho.innerHTML = personSVG({ badge: false, shirt: '#ffb26b', shirtB: '#e8954e' });
+    $('[data-body]', rwho).insertAdjacentHTML('beforeend', '<path class="drop" d="M-24 -117 q-3.6 6 0 8.4 q3.6 -2.4 0 -8.4z"/><path class="drop" d="M-30 -101 q-3.4 5.6 0 8 q3.4 -2.4 0 -8z"/><path class="drop" d="M28 -125 q-3.4 5.6 0 8 q3.4 -2.4 0 -8z"/><text class="puff" x="30" y="-82" data-puff>하아</text><text class="note" x="24" y="-128" data-note>♪</text>');
+    var far = $('.far', wsc), mid = $('.mid', wsc), road = $('.road', wsc), RP = personParts(rwho);
+    var mouth = $('[data-mouth]', wsc), blush = $('[data-blush]', wsc), drops = $all('.drop', wsc), puff = $('[data-puff]', wsc), note = $('[data-note]', wsc);
+    var rows = $all('.pedo .row', wsc), cnts = $all('[data-c]', wsc), wst = $('[data-wstate]');
+    var ST = [
+      { spd: 50, f: 0.85, leg: 20, arm: 14, lean: 0, bob: 1.2, sweat: 0, dur: 5200, mouth: 'M11.5 -88 Q15.5 -84.5 19.5 -88', open: 0, msg: '걸음 간격이 길다 → <b>걷기</b> · 여유롭게' },
+      { spd: 105, f: 1.3, leg: 32, arm: 30, lean: 5, bob: 2.2, sweat: 1, dur: 5200, mouth: 'M12 -87.5 L19 -88', open: 0, msg: '걸음 간격이 짧아짐 → <b>빠른 걷기</b> · 땀이 살짝' },
+      { spd: 210, f: 1.75, leg: 50, arm: 62, lean: 14, bob: 4.5, sweat: 3, dur: 6200, mouth: 'M12 -90 Q15.8 -81 19.6 -90 Z', open: 1, msg: '걸음 간격이 아주 짧음 → <b>뛰기</b> · 숨이 차요' }
+    ];
+    var cur = { spd: 0, f: 0.85, leg: 0, arm: 0, lean: 0, bob: 0 }, si = 0, tS = 0, ph = 0, off = 0, counts = [0, 0, 0], lastStep = 0, lastTs = null, rafW = null, visible = false;
+    function setState(i) {
+      si = i; tS = 0;
+      rows.forEach(function (r, k) { r.classList.toggle('on', k === i); });
+      wst.innerHTML = ST[i].msg;
+      drops.forEach(function (d, k) { d.style.display = k < ST[i].sweat ? '' : 'none'; });
+      puff.style.display = i === 2 ? '' : 'none'; note.style.display = i === 0 ? '' : 'none';
+      blush.setAttribute('opacity', i === 2 ? '.7' : i === 1 ? '.3' : '0');
+      mouth.setAttribute('d', ST[i].mouth); mouth.setAttribute('fill-opacity', ST[i].open);
+    }
+    function resetWalk() { counts = [0, 0, 0]; cnts.forEach(function (c) { c.textContent = '0'; }); ph = 0; lastStep = 0; setState(0); }
+    function pose(ts) {
+      walkPose(RP, ph, cur.leg, cur.arm, cur.bob, cur.lean);
+      drops.forEach(function (d, k) { var y = ((ts / 650 + k * 0.37) % 1) * 12; d.setAttribute('transform', 'translate(' + (-y * 0.4).toFixed(2) + ' ' + y.toFixed(2) + ')'); d.style.opacity = (1 - y / 12).toFixed(2); });
+      var py = ((ts / 900) % 1); puff.setAttribute('transform', 'translate(' + (py * 8).toFixed(2) + ' ' + (-py * 6).toFixed(2) + ')'); puff.style.opacity = (1 - py).toFixed(2);
+      var ny = ((ts / 1400) % 1); note.setAttribute('transform', 'translate(' + (ny * 4).toFixed(2) + ' ' + (-ny * 8).toFixed(2) + ')'); note.style.opacity = (1 - ny).toFixed(2);
+      road.style.backgroundPositionX = (-off).toFixed(1) + 'px';
+      mid.style.backgroundPositionX = (-off * 0.5).toFixed(1) + 'px';
+      far.style.backgroundPositionX = (-off * 0.18).toFixed(1) + 'px';
+    }
+    function frameW(ts) {
+      rafW = null;
+      if (!visible) { lastTs = null; return; }
+      if (lastTs === null) lastTs = ts;
+      var dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts; tS += dt * 1000;
+      var tg = ST[si], k = Math.min(1, dt * 3);
+      ['spd', 'f', 'leg', 'arm', 'lean', 'bob'].forEach(function (p) { cur[p] += (tg[p] - cur[p]) * k; });
+      ph += 2 * Math.PI * cur.f * dt; off += cur.spd * dt;
+      var steps = Math.floor(ph / Math.PI);
+      if (steps > lastStep) { counts[si] += steps - lastStep; lastStep = steps; cnts[si].textContent = counts[si]; }
+      pose(ts);
+      if (tS > tg.dur) { if (si < 2) setState(si + 1); else resetWalk(); }
+      rafW = requestAnimationFrame(frameW);
+    }
+    resetWalk();
+    if (reduce) { setState(2); cur = { spd: 0, f: 0, leg: 30, arm: 40, lean: 14, bob: 0 }; ph = Math.PI / 2; pose(0); cnts.forEach(function (c) { c.textContent = '—'; }); }
+    else if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { visible = e.isIntersecting; if (visible && !rafW) rafW = requestAnimationFrame(frameW); }); }, { threshold: 0.15 }).observe(wsc);
+    } else { visible = true; rafW = requestAnimationFrame(frameW); }
+  }
+
+  /* ── 야간 수면 자동 감지 (누워서 휴대폰 → 불 끄고 옆으로 → 30분 → 기록 → 아침에 휴대폰 → 결과 화면) ── */
+  var bd = $('[data-sleep]');
+  if (bd) {
+    var q = function (s) { return $(s, bd); };
+    var clk = q('[data-clock]'), pA = q('[data-pA]'), pB = q('[data-pB]'), pC = q('[data-pC]'), dark = q('[data-dark]'), lamp = q('[data-lampglow]'), fglow = q('[data-faceglow]');
+    var phoneG = q('[data-phone]'), wig = q('.wig'), scr = q('[data-screen]'), zzz = q('[data-zzz]'), night = q('[data-night]'), morn = q('[data-morning]'), res = q('[data-result]');
+    var chips = { dark: $('[data-chip="dark"]'), still: $('[data-chip="still"]'), min: $('[data-chip="min"]') }, sst = $('[data-sstatus]');
+    var HAND = 'translate(104px, 84px) rotate(-12deg)', TABLE = 'translate(40px, 132px) rotate(90deg)';
+    var TT = [];
+    function at(ms, fn) { TT.push(setTimeout(fn, ms)); }
+    function show(el, on) { el.setAttribute('opacity', on ? (el === dark ? (typeof on === 'number' ? on : 0.62) : (el === lamp ? 0.38 : el === fglow ? 0.25 : 1)) : 0); }
+    function chip(name, ok, text) { chips[name].classList.toggle('ok', ok); if (text) chips[name].textContent = text; }
+    function scene0() {
+      TT.forEach(clearTimeout); TT = [];
+      res.classList.remove('show');
+      show(pA, 1); show(pB, 0); show(pC, 0); dark.setAttribute('opacity', 0); show(lamp, 1); show(fglow, 1); show(zzz, 0);
+      night.setAttribute('opacity', 1); morn.setAttribute('opacity', 0);
+      phoneG.style.transform = HAND; wig.classList.add('on'); scr.setAttribute('fill', '#9fdcff');
+      chip('dark', false); chip('still', false); chip('min', false, '30분 유지 0/30');
+      clk.textContent = '23:00'; sst.textContent = '23:00 — 누워서 휴대폰 사용 중, 아직 판정 안 함';
+    }
+    function finalState() {
+      scene0(); show(pA, 1); dark.setAttribute('opacity', 0.1); show(lamp, 0); show(fglow, 0); night.setAttribute('opacity', 0); morn.setAttribute('opacity', 1);
+      wig.classList.remove('on'); clk.textContent = '07:00'; chip('dark', true); chip('still', true); chip('min', true, '30분 유지 ✓');
+      sst.innerHTML = '07:00 — 휴대폰이 움직임 → <b>기상</b>'; res.classList.add('show');
+    }
+    function playBed() {
+      scene0();
+      if (reduce) { finalState(); return; }
+      for (var i = 1; i <= 43; i++) (function (i) { at(i * 45, function () { clk.textContent = hm(23 * 60 + i); }); })(i);
+      at(2300, function () {
+        wig.classList.remove('on'); phoneG.style.transform = TABLE; scr.setAttribute('fill', '#2a3446');
+        show(pA, 0); show(pB, 1); show(lamp, 0); show(fglow, 0); dark.setAttribute('opacity', 0.62); show(zzz, 1);
+        sst.textContent = '23:43 — 휴대폰을 내려놓고 옆으로 누움, 불 끔 → 측정 시작';
+        chip('dark', true); chip('still', true);
+      });
+      for (var m = 1; m <= 30; m++) (function (m) { at(2900 + m * 75, function () { clk.textContent = hm(23 * 60 + 43 + m); chip('min', m === 30, '30분 유지 ' + m + '/30'); }); })(m);
+      at(2900 + 30 * 75 + 250, function () { chip('min', true, '30분 유지 ✓'); sst.innerHTML = '00:13 — 30분 그대로 → <b>23:43부터 수면</b>으로 기록'; });
+      var ff = 6400, from = 24 * 60 + 13, to = 31 * 60;
+      for (var j = 1; j <= 30; j++) (function (j) { at(ff + j * 70, function () { clk.textContent = hm(from + (to - from) * j / 30); }); })(j);
+      at(ff + 1300, function () { night.setAttribute('opacity', 0); morn.setAttribute('opacity', 1); dark.setAttribute('opacity', 0.1); });
+      at(ff + 30 * 70 + 200, function () { show(zzz, 0); show(pB, 0); show(pC, 1); sst.textContent = '07:00 — 일어나서 휴대폰을 집음'; });
+      at(ff + 30 * 70 + 1000, function () {
+        show(pC, 0); show(pA, 1); phoneG.style.transform = HAND; scr.setAttribute('fill', '#9fdcff'); wig.classList.add('on');
+        sst.innerHTML = '07:00 — 휴대폰이 움직임 → <b>기상</b>';
+      });
+      at(ff + 30 * 70 + 2200, function () { wig.classList.remove('on'); res.classList.add('show'); });
+    }
+    var lpB = autoLoop(bd, playBed, 10800, 3600);
+  }
+  var dsl = $('#demoSleep');
+  if (dsl) $('[data-replay]', dsl).addEventListener('click', function () { if (typeof resetWalk === 'function') resetWalk(); if (typeof lpB !== 'undefined') lpB.restart(); });
+})();
+</script>
+</body>
+</html>
